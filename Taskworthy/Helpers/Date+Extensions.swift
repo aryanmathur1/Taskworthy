@@ -28,12 +28,12 @@ extension Date {
     
     /// checking whether date is same hour
     var isSameHour: Bool {
-        return Calendar.current.compare(self, to: .init(), toGranularity: .hour) == .orderedSame
+        return Calendar.current.compare(self, to: .init(), toGranularity: .minute) == .orderedSame
     }
     
     /// checking whether date is past hours
     var isPast: Bool {
-        return Calendar.current.compare(self, to: .init(), toGranularity: .hour) == .orderedAscending
+        return Calendar.current.compare(self, to: .init(), toGranularity: .minute) == .orderedAscending
     }
     
     /// fetching week based on given date

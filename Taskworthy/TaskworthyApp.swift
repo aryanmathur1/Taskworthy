@@ -13,5 +13,6 @@ struct TaskworthyApp: App {
         WindowGroup {
             ContentView()
         }
+        .modelContainer(for: Task.self)
     }
 }

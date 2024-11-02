@@ -10,9 +10,11 @@ import SwiftUI
 struct NewTaskView: View {
     ///View Properties
     @Environment(\.dismiss) private var dismiss
+    /// Model context for saving data
+    @Environment(\.modelContext) private var context
     @State private var taskTitle: String = ""
     @State private var taskDate: Date = .init()
-    @State private var taskColor: Color = .yellow.opacity(0.5)
+    @State private var taskColor: String = "Yellow1"
     
     var body: some View {
         VStack (alignment: .leading, spacing: 15, content: {
@@ -56,12 +58,28 @@ struct NewTaskView: View {
                         .font(.caption)
                         .foregroundStyle(.gray)
                     
-                    let colors: [Color] = [.red.opacity(0.5), .orange.opacity(0.5), .yellow.opacity(0.5), .green.opacity(0.5), .blue.opacity(0.5), .purple.opacity(0.5)]
+                    let colors: [String] = (1...6).compactMap { index -> String in
+                        if index == 1 {
+                            return "Red1"
+                        } else if index == 2 {
+                            return "Orange1"
+                        } else if index == 3 {
+                            return "Yellow1"
+                        } else if index == 4 {
+                            return "Green1"
+                        } else if index == 5 {
+                            return "Blue1"
+                        } else if index == 6 {
+                            return "Purple1"
+                        } else {
+                            return "Black1"
+                        }
+                    }
                     
                     HStack(spacing: 10) {
                         ForEach(colors, id: \.self) { color in
                             Circle()
-                                .fill(color)
+                                .fill(Color(color))
                                 .frame(width: 20, height: 20)
                                 .background(content: {
                                     Circle()
@@ -84,7 +102,18 @@ struct NewTaskView: View {
             
             Spacer(minLength: 0)
             
-            Button(action: {}, label: {
+            Button(action: {
+                /// saving task
+                let task = Task(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
+                do {
+                    context.insert(task)
+                    try context.save()
+                    /// dismissing view after successful task creation
+                    dismiss()
+                } catch {
+                    print(error.localizedDescription)
+                }
+            }, label: {
                 Text("Create Task")
                     .font(.title3)
                     .fontWeight(.semibold)
@@ -92,7 +121,7 @@ struct NewTaskView: View {
                     .foregroundStyle(.black)
                     .hSpacing(.center)
                     .padding(.vertical, 12)
-                    .background(taskColor, in: .rect(cornerRadius: 10))
+                    .background(Color(taskColor), in: .rect(cornerRadius: 10))
             })
             .buttonStyle(PlainButtonStyle())
             .disabled(taskTitle == "")

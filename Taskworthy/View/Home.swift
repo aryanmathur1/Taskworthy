@@ -16,7 +16,6 @@ struct Home: View {
     
     @FocusState private var isFocused: Bool
     
-    @State private var tasks: [Task] = sampleTasks.sorted(by: { $1.creationDate > $0.creationDate })
     @State private var createNewTask: Bool = false
     
     /// animation namespace
@@ -25,12 +24,13 @@ struct Home: View {
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
             HeaderView()
+                .frame(maxHeight: 250)
             
             ScrollView(.vertical) {
                 
                 VStack {
                     /// tasks
-                    TasksView()
+                    TasksView(currentDate: $currentDate)
                 }
                 .hSpacing(.center)
                 .vSpacing(.center)
@@ -125,6 +125,7 @@ struct Home: View {
                     .buttonStyle(PlainButtonStyle())
                     .foregroundStyle(.gray)
                 }
+                .vSpacing(.center)
                 
                 /// week slider
                 //            TabView(selection: $currentWeekIndex) {
@@ -137,7 +138,7 @@ struct Home: View {
                 //            .tabViewStyle(.page(indexDisplayMode: .never))
                 //            //.tabViewStyle(.automatic)
                 //            .frame(height: 90)
-                Grid (verticalSpacing: 15) {
+                Grid (verticalSpacing: 10) {
                     ForEach(weekSlider.indices, id: \.self) { index in
                         let week = weekSlider[index]
                         if index == 0 {
@@ -153,9 +154,10 @@ struct Home: View {
                     }
                 }
                 .frame(height: 120)
-                .padding(.top, 20)
+                .padding(.top, 5)
+                .padding(.trailing, 15)
+                .padding(.bottom, 5)
             }
-            
         }
         .hSpacing(.leading)
         .overlay(alignment: .topTrailing, content: {
@@ -315,25 +317,7 @@ struct Home: View {
         }
         print(weekSlider.count)
     }
-    
-    /// tasks view
-    func TasksView() -> some View {
-        VStack (alignment: .leading, spacing: 15) {
-            ForEach ($tasks) { $task in
-                TaskRowView(task: $task)
-                    .background(alignment: .leading) {
-                        if tasks.last?.id != task.id {
-                            Rectangle()
-                                .frame(width: 1)
-                                .offset(x: 8)
-                                .padding(.bottom, -15)
-                        }
-                    }
-            }
-        }
-        .padding([.vertical, .leading], 15)
-        .padding(.top, 15)
-    }
+
     
 }
 

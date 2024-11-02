@@ -9,7 +9,11 @@ import SwiftUI
 
 struct TaskRowView: View {
     
-    @Binding var task: Task
+    @Bindable var task: Task
+    ///model context
+    @Environment(\.modelContext) private var context
+    
+    @State private var confirmDelete = false
     
     var body: some View {
         HStack(alignment: .top, spacing: 15) {
@@ -21,6 +25,8 @@ struct TaskRowView: View {
                 .overlay {
                     ///invisible circle for easier to tap
                     Circle()
+                        .foregroundStyle(.clear)
+                        .contentShape(.circle)
                         .frame(width: 50, height: 50)
                         .blendMode(.destinationOver)
                         .onTapGesture {
@@ -34,17 +40,41 @@ struct TaskRowView: View {
                  Text(task.taskTitle)
                     .fontWeight(.semibold)
                     .foregroundStyle(.black)
-                
-                Label(task.creationDate.format("hh:mm a"), systemImage: "clock")
-                    .font(.caption)
-                    .foregroundStyle(.black)
+                HStack (spacing: 10, content: {
+                    Label(task.creationDate.format("hh:mm a"), systemImage: "clock")
+                        .font(.caption)
+                        .foregroundStyle(.black)
+                    Button("", systemImage: "trash", role: .destructive) {
+                        /// deleting task
+                        confirmDelete = true
+                    }
+                    .buttonStyle(PlainButtonStyle())
+                })
             })
             .padding(15)
             .hSpacing(.leading)
-            .background(task.tint, in: .rect(topLeadingRadius: 15, bottomLeadingRadius: 15))
+            .background(task.tintColor, in: .rect(topLeadingRadius: 15, bottomLeadingRadius: 15))
             .strikethrough(task.isCompleted, pattern: .solid, color: .black)
             .offset(y: -8)
+            .contextMenu {
+                Button("Delete Task", role: .destructive) {
+                    /// deleting task
+                    context.delete( task)
+                    try? context.save()
+                }
+            }
         }
+        .alert("Delete", isPresented: $confirmDelete) {
+                Button("Delete") {
+                    context.delete( task)
+                    try? context.save()
+                }
+                Button("Cancel", role: .cancel) {
+                }
+                
+            } message: {
+                Text("Are you sure you want to delete the task '\(task.taskTitle)'?")
+            }
     }
     
     var indicatorColor: Color {
