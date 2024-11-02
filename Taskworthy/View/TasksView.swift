@@ -46,7 +46,7 @@ struct TasksView: View {
         .padding(.top, 15)
         .overlay {
             if tasks.isEmpty {
-                Text("No tasks yet, create one!")
+                Text("No tasks for today, create one!")
                     .font(.caption)
                     .foregroundStyle(.gray)
                     .frame(width: 150)
