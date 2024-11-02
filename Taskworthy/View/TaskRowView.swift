@@ -53,7 +53,9 @@ struct TaskRowView: View {
             })
             .padding(15)
             .hSpacing(.leading)
-            .background(task.tintColor, in: .rect(topLeadingRadius: 15, bottomLeadingRadius: 15))
+//            .background(task.tintColor, in: .rect(topLeadingRadius: 15, bottomLeadingRadius: 15))
+            .background(task.tintColor, in: .rect(cornerRadius: 15))
+            .padding(.trailing, 15)
             .strikethrough(task.isCompleted, pattern: .solid, color: .black)
             .offset(y: -8)
             .contextMenu {

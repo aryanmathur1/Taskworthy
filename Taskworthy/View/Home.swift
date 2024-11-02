@@ -21,13 +21,13 @@ struct Home: View {
     /// animation namespace
     @Namespace private var animation
     
+    @State private var isDark: Bool = false
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
             HeaderView()
                 .frame(maxHeight: 250)
-            
             ScrollView(.vertical) {
-                
                 VStack {
                     /// tasks
                     TasksView(currentDate: $currentDate)
@@ -78,6 +78,12 @@ struct Home: View {
                 .presentationCornerRadius(30)
                 .presentationBackground(.mybackground)
         })
+        .toolbar {
+            Button(" ", systemImage: "pencil") {
+                createNewTask.toggle()
+            }
+        }
+        .preferredColorScheme(isDark ? .dark : .light)
     }
     
     ///Header view
@@ -98,34 +104,36 @@ struct Home: View {
                 .textScale(.secondary)
                 .foregroundStyle(.gray)
             
-            HStack (spacing: 8) {
-                VStack {
-                    Button("", systemImage: "arrowtriangle.up.fill", action: {
+            VStack (spacing: 0) {
+                Button("", systemImage: "chevron.compact.up", action: {
+                    currentWeekIndex = 0
+                    if let firstDate = weekSlider[currentWeekIndex].first?.date {
+                        weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
+                        weekSlider.removeLast();
                         currentWeekIndex = 0
-                        if let firstDate = weekSlider[currentWeekIndex].first?.date {
-                            weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
-                            weekSlider.removeLast();
-                            currentWeekIndex = 0
+                    }
+                })
+                .buttonStyle(PlainButtonStyle())
+                .foregroundStyle(.gray)
+                .font(.system(size: 20))
+                .overlay {
+                    ///invisible circle for easier to tap
+                    Rectangle()
+                        .foregroundStyle(.clear)
+                        .contentShape(.rect())
+                        .frame(width: 150, height: 50)
+                        .blendMode(.destinationOver)
+                        .onTapGesture {
+                            withAnimation(.snappy) {
+                                currentWeekIndex = 0
+                                if let firstDate = weekSlider[currentWeekIndex].first?.date {
+                                    weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
+                                    weekSlider.removeLast();
+                                    currentWeekIndex = 0
+                                }
+                            }
                         }
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    .foregroundStyle(.gray)
-                    
-                    Button("", systemImage: "arrowtriangle.down.fill", action: {
-                        currentWeekIndex = 2
-                        if let lastDate = weekSlider[currentWeekIndex].last?.date {
-                            /// appending new week at last index and removing first array item
-                            weekSlider.append(lastDate.createNextWeek())
-                            weekSlider.removeFirst();
-                            //currentWeekIndex = weekSlider.count - 2
-                            currentWeekIndex = weekSlider.count - 2
-                            
-                        }
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    .foregroundStyle(.gray)
                 }
-                .vSpacing(.center)
                 
                 /// week slider
                 //            TabView(selection: $currentWeekIndex) {
@@ -153,12 +161,78 @@ struct Home: View {
                         
                     }
                 }
-                .frame(height: 120)
+                .frame(width: 300, height: 120)
                 .padding(.top, 5)
                 .padding(.trailing, 15)
                 .padding(.bottom, 5)
+                .padding(.leading, 8)
+                
+                Button("", systemImage: "chevron.compact.down", action: {
+                    currentWeekIndex = 2
+                    if let lastDate = weekSlider[currentWeekIndex].last?.date {
+                        /// appending new week at last index and removing first array item
+                        weekSlider.append(lastDate.createNextWeek())
+                        weekSlider.removeFirst();
+                        //currentWeekIndex = weekSlider.count - 2
+                        currentWeekIndex = weekSlider.count - 2
+                        
+                    }
+                })
+                .buttonStyle(PlainButtonStyle())
+                .foregroundStyle(.gray)
+                .font(.system(size: 20))
+                .overlay {
+                    ///invisible circle for easier to tap
+                    Rectangle()
+                        .foregroundStyle(.clear)
+                        .contentShape(.rect())
+                        .frame(width: 150, height: 50)
+                        .blendMode(.destinationOver)
+                        .onTapGesture {
+                            withAnimation(.snappy) {
+                                currentWeekIndex = 2
+                                if let lastDate = weekSlider[currentWeekIndex].last?.date {
+                                    /// appending new week at last index and removing first array item
+                                    weekSlider.append(lastDate.createNextWeek())
+                                    weekSlider.removeFirst();
+                                    //currentWeekIndex = weekSlider.count - 2
+                                    currentWeekIndex = weekSlider.count - 2
+                                    
+                                }
+                            }
+                        }
+                }
+                
+                /*VStack {
+                    Button("", systemImage: "arrowtriangle.up.fill", action: {
+                        currentWeekIndex = 0
+                        if let firstDate = weekSlider[currentWeekIndex].first?.date {
+                            weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
+                            weekSlider.removeLast();
+                            currentWeekIndex = 0
+                        }
+                    })
+                    .buttonStyle(PlainButtonStyle())
+                    .foregroundStyle(.gray)
+                    
+                    Button("", systemImage: "arrowtriangle.down.fill", action: {
+                        currentWeekIndex = 2
+                        if let lastDate = weekSlider[currentWeekIndex].last?.date {
+                            /// appending new week at last index and removing first array item
+                            weekSlider.append(lastDate.createNextWeek())
+                            weekSlider.removeFirst();
+                            //currentWeekIndex = weekSlider.count - 2
+                            currentWeekIndex = weekSlider.count - 2
+                            
+                        }
+                    })
+                    .buttonStyle(PlainButtonStyle())
+                    .foregroundStyle(.gray)
+                }
+                .vSpacing(.center)*/
             }
         }
+        //.frame(minHeight: 200)
         .hSpacing(.leading)
         .overlay(alignment: .topTrailing, content: {
             Button(action: {}, label: {

@@ -12,7 +12,9 @@ struct TaskworthyApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .frame(minWidth: 350, idealWidth: 350, minHeight: 500)
         }
+        .windowResizability(.contentSize)
         .modelContainer(for: Task.self)
     }
 }
