@@ -13,7 +13,7 @@ struct SettingsView: View {
     
     @State private var helpText: String = ""
     @State private var selectedOption = "Select an Option"
-    let options = [" ", "Create Notes", "Delete Notes", "Option 3"]
+    let options = [" ", "Create Notes", "Delete Notes", "Using the Calendar"]
     
     @State private var helpContent: String = ""
     
@@ -45,7 +45,17 @@ struct SettingsView: View {
 
                 Text("There are two ways to do this")
                 Text("1. Right click on the note and then click 'Delete.'")
-                Text("2. ")
+                Text("2. Click the trash can logo on the bottom of the note.")
+                Text("Click 'delete' in the confirmation screen")
+            }
+            if selectedOption == "Using the Calendar" {
+                Text("Using the Calendar")
+                    .foregroundStyle(.blue)
+                    .font(.title.bold())
+
+                Text("Click on dates to open the tasks for that specific day")
+                Text("Click the arrows above and below the calendar to view previous and next weeks")
+                Text("The selected date is highlighted in dark blue, and the current date is outlined in cyan.")
             }
             
         }

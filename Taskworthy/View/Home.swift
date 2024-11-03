@@ -30,6 +30,8 @@ struct Home: View {
     let dateFormatter = DateFormatter()
     @StateObject private var viewModel = ViewModel()
     
+    @Environment(\.openSettings) private var openSettings
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
             HeaderView()
@@ -93,7 +95,7 @@ struct Home: View {
         .sheet(isPresented: $createNewTask, content: {
             NewTaskView()
                 .presentationDetents([.height(300)])
-                .frame(maxWidth: 350)
+                .frame(maxWidth: 330)
                 .interactiveDismissDisabled()
                 .presentationCornerRadius(30)
                 .presentationBackground(.mybackground)
@@ -262,7 +264,9 @@ struct Home: View {
         //.frame(minHeight: 200)
         .hSpacing(.leading)
         .overlay(alignment: .topTrailing, content: {
-            Button(action: {}, label: {
+            Button(action: {
+                openSettings()
+            }, label: {
                 Image(.arrowimg)
                     .resizable()
                     .aspectRatio(contentMode: .fill)
