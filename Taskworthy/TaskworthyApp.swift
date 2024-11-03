@@ -16,5 +16,15 @@ struct TaskworthyApp: App {
         }
         .windowResizability(.contentSize)
         .modelContainer(for: Task.self)
+        .windowStyle(.hiddenTitleBar)
+        .defaultSize(width: 350, height: 500)
+        .defaultPosition(.center)
+        
+        Settings {
+            SettingsView()
+                .frame(width: 300, height: 300)
+        }
+        .defaultPosition(.center)
+        
     }
 }

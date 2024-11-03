@@ -23,10 +23,18 @@ struct Home: View {
     
     @State private var isDark: Bool = false
     
+    @State private var createButtonOpacity: Double = 0.5
+    
+    @State var timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State var timeNow = ""
+    let dateFormatter = DateFormatter()
+    @StateObject private var viewModel = ViewModel()
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
             HeaderView()
                 .frame(maxHeight: 250)
+                .background(.white.shadow(.drop(color: .black.opacity(0.05),radius: 5)))
             ScrollView(.vertical) {
                 VStack {
                     /// tasks
@@ -34,6 +42,7 @@ struct Home: View {
                 }
                 .hSpacing(.center)
                 .vSpacing(.center)
+                .padding(.top, -5)
                 
             }
             .scrollIndicators(.hidden)
@@ -44,13 +53,23 @@ struct Home: View {
             Button(action: {
                 createNewTask.toggle()
             }, label: {
-                Image(systemName: "pencil")
+                ZStack {
+                    Circle()
+                        .font(.system(size: 25))
+                        .foregroundStyle(.clear)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 55, height:  55)
+                        .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+                        .blur(radius: 10)
+                    Image(systemName: "pencil")
                     //.resizable()
-                    .font(.system(size: 25))
-                    .foregroundStyle(.white)
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: 55, height:  55)
-                    .background(.black.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 10, y: 10)), in: .circle)
+                        .font(.system(size: 25))
+                        .foregroundStyle(.black)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 55, height:  55)
+                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                        .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+                }
             })
             .buttonStyle(PlainButtonStyle())
             .padding(15)
@@ -74,16 +93,24 @@ struct Home: View {
         .sheet(isPresented: $createNewTask, content: {
             NewTaskView()
                 .presentationDetents([.height(300)])
+                .frame(maxWidth: 350)
                 .interactiveDismissDisabled()
                 .presentationCornerRadius(30)
                 .presentationBackground(.mybackground)
         })
-        .toolbar {
-            Button(" ", systemImage: "pencil") {
-                createNewTask.toggle()
-            }
-        }
+        //        .toolbar {
+        //            Button(" ", systemImage: "pencil") {
+        //                createNewTask.toggle()
+        //            }
+        //        }
         .preferredColorScheme(isDark ? .dark : .light)
+        .toolbar {
+            Text(Date.now.formatted(date: .numeric, time: .complete))
+                .font(.callout)
+                .fontWeight(.regular)
+                .textScale(.secondary)
+                .foregroundStyle(.gray)
+        }
     }
     
     ///Header view
@@ -97,7 +124,7 @@ struct Home: View {
                     .foregroundStyle(.gray)
             }
             .font(.title.bold())
-
+            
             Text(currentDate.formatted(date: .complete, time: .omitted))
                 .font(.callout)
                 .fontWeight(.semibold)
@@ -254,7 +281,6 @@ struct Home: View {
 //            }
 //        }
     }
-    
     
     func weekView1(_ week: [Date.WeekDay]) -> some View {
         HStack(spacing: 0) {

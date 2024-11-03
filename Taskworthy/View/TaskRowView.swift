@@ -17,25 +17,6 @@ struct TaskRowView: View {
     
     var body: some View {
         HStack(alignment: .top, spacing: 15) {
-            Circle()
-                .fill(indicatorColor)
-                .frame(width: 7, height: 7)
-                .padding(5)
-                .background(.white.shadow(.drop(color: .black.opacity(0.3), radius: 4)), in: .circle)
-                .overlay {
-                    ///invisible circle for easier to tap
-                    Circle()
-                        .foregroundStyle(.clear)
-                        .contentShape(.circle)
-                        .frame(width: 50, height: 50)
-                        .blendMode(.destinationOver)
-                        .onTapGesture {
-                            withAnimation(.snappy) {
-                                task.isCompleted.toggle()
-                            }
-                        }
-                }
-            
             VStack(alignment: .leading, spacing: 8, content: {
                  Text(task.taskTitle)
                     .fontWeight(.semibold)
@@ -49,12 +30,32 @@ struct TaskRowView: View {
                         confirmDelete = true
                     }
                     .buttonStyle(PlainButtonStyle())
+                    Circle()
+                        .fill(indicatorColor)
+                        .frame(width: 7, height: 7)
+                        .padding(5)
+                        .background(.white.shadow(.drop(color: .black.opacity(0.3), radius: 4)), in: .circle)
+                        .overlay {
+                            ///invisible circle for easier to tap
+                            Circle()
+                                .foregroundStyle(.clear)
+                                .contentShape(.circle)
+                                .frame(width: 50, height: 50)
+                                .blendMode(.destinationOver)
+                                .onTapGesture {
+                                    withAnimation(.snappy) {
+                                        task.isCompleted.toggle()
+                                    }
+                                }
+                        }
+
                 })
             })
             .padding(15)
             .hSpacing(.leading)
 //            .background(task.tintColor, in: .rect(topLeadingRadius: 15, bottomLeadingRadius: 15))
-            .background(task.tintColor, in: .rect(cornerRadius: 15))
+            //.background(task.tintColor, in: .rect(cornerRadius: 15))
+            .background(task.tintColor.shadow(.drop(color: task.tintColor.opacity(2), radius: 10)), in: .rect(cornerRadius: 10))
             .padding(.trailing, 15)
             .strikethrough(task.isCompleted, pattern: .solid, color: .black)
             .offset(y: -8)
@@ -67,7 +68,7 @@ struct TaskRowView: View {
             }
         }
         .alert("Delete", isPresented: $confirmDelete) {
-                Button("Delete") {
+                Button("Delete", role: .destructive) {
                     context.delete( task)
                     try? context.save()
                 }
@@ -77,6 +78,7 @@ struct TaskRowView: View {
             } message: {
                 Text("Are you sure you want to delete the task '\(task.taskTitle)'?")
             }
+        
     }
     
     var indicatorColor: Color {

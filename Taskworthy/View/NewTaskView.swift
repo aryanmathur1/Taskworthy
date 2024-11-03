@@ -18,16 +18,21 @@ struct NewTaskView: View {
     
     var body: some View {
         VStack (alignment: .leading, spacing: 15, content: {
-            Button(action: {
-                dismiss()
-            }, label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.title)
-                    .foregroundStyle(.red)
-            })
-            .buttonStyle(PlainButtonStyle())
-            .hSpacing(.leading)
-            
+            HStack (alignment: .top, spacing: 10) {
+                Text("New Task")
+                    .font(.title.bold())
+                    .foregroundStyle(.gray)
+                    .padding(.top, 5)
+                Button(action: {
+                    dismiss()
+                }, label: {
+                    Image(systemName: "xmark")
+                        .font(.body)
+                        .foregroundStyle(.gray)
+                })
+                .buttonStyle(PlainButtonStyle())
+                .hSpacing(.trailing)
+            }
             VStack(alignment: .leading, spacing: 8, content: {
                 Text("Task Title")
                     .font(.caption)
@@ -43,7 +48,7 @@ struct NewTaskView: View {
             
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 8, content: {
-                    Text("Task Date")
+                    Text("Details")
                         .font(.caption)
                         .foregroundStyle(.gray)
                     
@@ -54,7 +59,7 @@ struct NewTaskView: View {
                 //.padding(.trailing, -15)
                 
                 VStack(alignment: .leading, spacing: 8, content: {
-                    Text("Task Color")
+                    Text("")
                         .font(.caption)
                         .foregroundStyle(.gray)
                     
@@ -76,13 +81,13 @@ struct NewTaskView: View {
                         }
                     }
                     
-                    HStack(spacing: 10) {
+                    HStack(spacing: 0) {
                         ForEach(colors, id: \.self) { color in
-                            Circle()
+                            Rectangle()
                                 .fill(Color(color))
                                 .frame(width: 20, height: 20)
                                 .background(content: {
-                                    Circle()
+                                    Rectangle()
                                         .stroke(lineWidth: 2)
                                         .opacity(taskColor == color ? 1 : 0)
                                 })

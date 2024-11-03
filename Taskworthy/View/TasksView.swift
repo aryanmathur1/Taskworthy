@@ -32,14 +32,14 @@ struct TasksView: View {
         VStack (alignment: .leading, spacing: 15) {
             ForEach (tasks) { task in
                 TaskRowView(task: task)
-                    .background(alignment: .leading) {
-                        if tasks.last?.id != task.id {
-                            Rectangle()
-                                .frame(width: 1)
-                                .offset(x: 8)
-                                .padding(.bottom, -15)
-                        }
-                    }
+//                    .background(alignment: .leading) {
+//                        if tasks.last?.id != task.id {
+//                            Rectangle()
+//                                .frame(width: 1)
+//                                .offset(x: 8)
+//                                .padding(.bottom, -15)
+//                        }
+//                    }
             }
         }
         .padding([.vertical, .leading], 15)
