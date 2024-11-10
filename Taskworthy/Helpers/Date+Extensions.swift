@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 /// Date Extensions Needed for Building UI
 extension Date {
@@ -20,7 +21,6 @@ extension Date {
         return formatter.string(from: self)
         
     }
-    
     /// check whether date is today
     var isToday: Bool {
         return Calendar.current.isDateInToday(self)

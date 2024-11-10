@@ -11,7 +11,7 @@ import SwiftData
 struct TasksView: View {
     @Binding var currentDate: Date
     /// SwiftData Dynamic Query
-    @Query private var tasks: [Task]
+    @Query public var tasks: [Task]
     init(currentDate: Binding<Date>) {
         self._currentDate = currentDate
         /// predicate

@@ -21,7 +21,7 @@ struct Home: View {
     /// animation namespace
     @Namespace private var animation
     
-    @State private var isDark: Bool = false
+    //@State private var isDark: Bool = true
     
     @State private var createButtonOpacity: Double = 0.5
     
@@ -105,7 +105,7 @@ struct Home: View {
         //                createNewTask.toggle()
         //            }
         //        }
-        .preferredColorScheme(isDark ? .dark : .light)
+        //.preferredColorScheme(isDark ? .dark : .light)
         .toolbar {
             Text(Date.now.formatted(date: .numeric, time: .complete))
                 .font(.callout)
@@ -312,6 +312,7 @@ struct Home: View {
                                     .vSpacing(.bottom)
                                     .offset(y: 0)
                             }
+                            
                             
                         })
                         .background(.white.shadow(.drop(radius: 1)), in: .circle)
