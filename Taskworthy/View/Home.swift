@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct Home: View {
     
@@ -17,6 +18,7 @@ struct Home: View {
     @FocusState private var isFocused: Bool
     
     @State private var createNewTask: Bool = false
+    @State private var showAllTasks: Bool = false
     
     /// animation namespace
     @Namespace private var animation
@@ -31,6 +33,8 @@ struct Home: View {
     @StateObject private var viewModel = ViewModel()
     
     @Environment(\.openSettings) private var openSettings
+    
+    @Query public var tasks: [Task]
     
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
@@ -77,6 +81,29 @@ struct Home: View {
             .padding(15)
             
         })
+        .overlay(alignment: .bottomLeading, content: {
+            Button(action: {
+                showAllTasks.toggle()
+            }, label: {
+                HStack {
+                    Text("All Tasks")
+                        .padding(.leading, 10)
+                        .padding(.trailing, -10)
+                    Image(systemName: "ellipsis")
+                    //.resizable()
+                        .font(.system(size: 12))
+                        .foregroundStyle(.gray)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 30, height:  30)
+                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                        
+                }
+                .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(cornerRadius: 100))
+            })
+            .buttonStyle(PlainButtonStyle())
+            .padding(15)
+            
+        })
         .onAppear(perform: {
             if weekSlider.isEmpty {
                 let currentWeek = Date().fetchWeek()
@@ -96,16 +123,18 @@ struct Home: View {
             NewTaskView()
                 .presentationDetents([.height(300)])
                 .frame(maxWidth: 330)
-                .interactiveDismissDisabled()
+                //.interactiveDismissDisabled()
                 .presentationCornerRadius(30)
                 .presentationBackground(.mybackground)
         })
-        //        .toolbar {
-        //            Button(" ", systemImage: "pencil") {
-        //                createNewTask.toggle()
-        //            }
-        //        }
-        //.preferredColorScheme(isDark ? .dark : .light)
+        .sheet(isPresented: $showAllTasks, content: {
+            AllTasksView()
+            .frame(maxWidth: 400, maxHeight: 500)
+            //.interactiveDismissDisabled()
+            .presentationCornerRadius(30)
+            .presentationBackground(.mybackground)
+            .scrollIndicators(.hidden)
+        })
         .toolbar {
             Text(Date.now.formatted(date: .numeric, time: .complete))
                 .font(.callout)
@@ -303,6 +332,15 @@ struct Home: View {
                                     .matchedGeometryEffect(id: "TABINDICATOR", in: animation)
                             }
                             
+                            if hasTasks(day.date) {
+                                Circle()
+                                    //.fill(.cyan)
+                                    .stroke(.yellow, lineWidth: 3)
+                                    .frame(width: 25, height: 25)
+                                    .vSpacing(.bottom)
+                                    .offset(y: 0)
+                            }
+                            
                             /// indicator to show which is todays date
                             if day.date.isToday {
                                 Circle()
@@ -355,6 +393,15 @@ struct Home: View {
                                 Circle()
                                     .fill(.blue)
                                     .matchedGeometryEffect(id: "TABINDICATOR", in: animation)
+                            }
+                            
+                            if hasTasks(day.date) {
+                                Circle()
+                                    //.fill(.cyan)
+                                    .stroke(.yellow, lineWidth: 3)
+                                    .frame(width: 25, height: 25)
+                                    .vSpacing(.bottom)
+                                    .offset(y: 0)
                             }
                             
                             /// indicator to show which is todays date
@@ -422,7 +469,21 @@ struct Home: View {
         }
         print(weekSlider.count)
     }
-
+    
+    func hasTasks(_ date: Date) -> Bool {
+        
+        for task in tasks {
+            let originalCreationDate = task.creationDate.format("MM dd yyyy")
+            let nowDate = date.format("MM dd yyyy")
+            //print("creationDate: " + task.creationDate.format("MM dd yyyy"))
+            //print("now date: " + date.format("MM dd yyyy"))
+            if originalCreationDate == nowDate {
+                return true
+            }
+        }
+        return false
+                
+    }
     
 }
 

@@ -21,6 +21,7 @@ extension Date {
         return formatter.string(from: self)
         
     }
+    
     /// check whether date is today
     var isToday: Bool {
         return Calendar.current.isDateInToday(self)

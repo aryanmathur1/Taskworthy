@@ -8,8 +8,7 @@
 import SwiftUI
 
 /// Custom View Extensions
-extension View {
-    
+extension View {    
     /// custom spacers
     @ViewBuilder
     func hSpacing(_ alignment: Alignment) -> some View {
@@ -27,5 +26,6 @@ extension View {
     func isSameDate(_ date: Date, _ date2: Date) -> Bool {
         return Calendar.current.isDate(date, inSameDayAs: date2)
     }
+    
     
 }
