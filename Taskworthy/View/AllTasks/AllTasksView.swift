@@ -44,7 +44,7 @@ struct AllTasksView: View {
                 VStack (spacing: 10) {
                     /// tasks
                     ForEach (tasks) { task in
-                        TaskRowView(task: task)
+                        AllTaskRowView(task: task)
                             .padding(5)
                             .padding(.horizontal, 10)
                     }

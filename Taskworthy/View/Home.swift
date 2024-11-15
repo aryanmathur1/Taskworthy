@@ -36,11 +36,72 @@ struct Home: View {
     
     @Query public var tasks: [Task]
     
+    @State public var colorTag: String = "all"
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 0, content: {
             HeaderView()
                 .frame(maxHeight: 250)
                 .background(.white.shadow(.drop(color: .black.opacity(0.05),radius: 5)))
+            /*
+            VStack(alignment: .leading, spacing: 8, content: {
+                let colors: [String] = (1...6).compactMap { index -> String in
+                    if index == 1 {
+                        return "Red1"
+                    } else if index == 2 {
+                        return "Orange1"
+                    } else if index == 3 {
+                        return "Yellow1"
+                    } else if index == 4 {
+                        return "Green1"
+                    } else if index == 5 {
+                        return "Blue1"
+                    } else if index == 6 {
+                        return "Purple1"
+                    } else {
+                        return "all"
+                    }
+                }
+                
+                HStack(spacing: 5) {
+                    Button(action: {
+                        colorTag = "all"
+                        print(colorTag)
+                    }, label: {
+                        HStack {
+                            Image(systemName: "ellipsis")
+                            //.resizable()
+                                .font(.system(size: 12))
+                                .foregroundStyle(.gray)
+                                .aspectRatio(contentMode: .fill)
+                                .frame(width: 20, height:  20)
+                            //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                                
+                        }
+                        .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(topLeadingRadius: 100, bottomLeadingRadius: 100, bottomTrailingRadius: 100, topTrailingRadius: 100))
+                    })
+                    .buttonStyle(PlainButtonStyle())
+                    ForEach(colors, id: \.self) { color in
+                        Circle()
+                            .fill(Color(color))
+                            .frame(width: 20, height: 20)
+                        //.hSpacing(.center)
+                            .contentShape(.rect)
+                            .onTapGesture {
+                                withAnimation(.snappy) {
+                                    colorTag = color
+                                    print(colorTag)
+                                }
+                            }
+                            .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .circle)
+                    }
+                }
+                
+            })
+            .padding(.top, 10)
+            .padding(.bottom, -5)
+            .hSpacing(.center)
+            */
             ScrollView(.vertical) {
                 VStack {
                     /// tasks
