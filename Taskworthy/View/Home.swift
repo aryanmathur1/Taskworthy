@@ -32,7 +32,9 @@ struct Home: View {
     let dateFormatter = DateFormatter()
     @StateObject private var viewModel = ViewModel()
     
+    #if os(macOS)
     @Environment(\.openSettings) private var openSettings
+    #endif
     
     @Query public var tasks: [Task]
     
@@ -355,7 +357,9 @@ struct Home: View {
         .hSpacing(.leading)
         .overlay(alignment: .topTrailing, content: {
             Button(action: {
+                #if os(macOS)
                 openSettings()
+                #endif
             }, label: {
                 Image(.arrowimg)
                     .resizable()
