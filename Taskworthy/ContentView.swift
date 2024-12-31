@@ -8,14 +8,12 @@
 import SwiftUI
 
 struct ContentView: View {
+    
     var body: some View {
         Home()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.mybackground)
             .preferredColorScheme(.light)
     }
-}
-
-#Preview {
-    ContentView()
+    
 }

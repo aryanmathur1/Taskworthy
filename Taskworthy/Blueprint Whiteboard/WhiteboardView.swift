@@ -93,6 +93,7 @@ struct WhiteboardView: View {
         .background(colorScheme == .dark ? Color.white : Color.white)
         //.preferredColorScheme(isDark ? .dark : .light)
         .preferredColorScheme(.light)
+        .frame(minWidth: 500, minHeight: 500)
     }
 }
 

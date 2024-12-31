@@ -10,9 +10,12 @@ import SwiftUI
 @main
 struct TaskworthyApp: App {
     
+    @State private var showBlueprintWindow = false // for blueprint
     
     var body: some Scene {
-        WindowGroup ("Taskworthy"){
+        
+        /// main
+        WindowGroup ("Taskworthy") {
             ContentView()
             #if os(macOS)
                 .frame(minWidth: 350, idealWidth: 350, minHeight: 500)
@@ -29,13 +32,20 @@ struct TaskworthyApp: App {
         #endif
         #if os(macOS)
         
+        /// for button
+        WindowGroup(id: "Blueprint") {
+            WhiteboardView();
+        }
+        
+        /// for file
         WindowGroup("Blueprint") {
             WhiteboardView();
         }
         
+        /// settings
         Settings {
             SettingsView()
-                .frame(width: 300, height: 300)
+                .frame(width: 300, height: 500)
         }
         .defaultPosition(.center)
         #endif

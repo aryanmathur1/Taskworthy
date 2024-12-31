@@ -16,6 +16,8 @@ struct NewTaskView: View {
     @State private var taskDate: Date = .init()
     @State private var taskColor: String = "Yellow1"
     
+    @State private var text: String = ""
+    
     var body: some View {
         VStack (alignment: .leading, spacing: 15, content: {
             HStack (alignment: .top, spacing: 10) {
@@ -38,11 +40,29 @@ struct NewTaskView: View {
                     .font(.caption)
                     .foregroundStyle(.gray)
                 
-                TextField("Enter task", text: $taskTitle)
-                    .padding(.vertical, 12)
-                    .padding(.horizontal, 15)
-                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
-                    .textFieldStyle(.plain)
+                HStack {
+                    TextField("Enter task", text: $taskTitle)
+                        .padding(.vertical, 12)
+                        .padding(.horizontal, 15)
+                        .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
+                        .textFieldStyle(.plain)
+                    Button(action: {
+                        NSApp.orderFrontCharacterPalette($text)
+                    }, label: {
+//                        Image(systemName: "face.smiling.inverse")
+//                        //.resizable()
+//                            .font(.system(size: 25))
+//                            .foregroundStyle(.gray)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 40, height:  40)
+                        Text("😀")
+                            .font(.system(size: 25))
+                            .foregroundStyle(.gray)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 40, height:  40)
+                    })
+                    .buttonStyle(PlainButtonStyle())
+                }
             })
             .padding(.top, 5)
             
@@ -55,6 +75,7 @@ struct NewTaskView: View {
                     DatePicker("", selection: $taskDate)
                         .datePickerStyle(.compact)
                         //.scaleEffect(0.9, anchor: .leading)
+                    
                 })
                 //.padding(.trailing, -15)
                 
@@ -132,6 +153,7 @@ struct NewTaskView: View {
             .disabled(taskTitle == "")
         })
         .padding(15)
+        
     }
 }
 

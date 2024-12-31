@@ -20,8 +20,22 @@ import SwiftData
 struct AllTasksView: View {
     
     @Environment(\.dismiss) private var dismiss
+    
+    @State private var oldDateTitle: String = ""
+    
     /// SwiftData Dynamic Query
     @Query public var tasks: [Task]
+    
+    let sortDescriptor = [
+        SortDescriptor(\Task.creationDate, order: .reverse)
+    ]
+    init() {
+        /// sorting
+        let sortDescriptor = [
+            SortDescriptor(\Task.creationDate, order: .reverse)
+        ]
+        self._tasks = Query(sort: sortDescriptor, animation: .snappy)
+    }
     
     var body: some View {
         VStack (alignment: .leading, spacing: 15) {
@@ -42,12 +56,65 @@ struct AllTasksView: View {
             }
             ScrollView(.vertical) {
                 VStack (spacing: 10) {
+//                    if (!tasks.isEmpty) {
+//                        Text(tasks[0].creationDate.format("MMMM, YYYY"))
+//                            .font(.title2.bold())
+//                            .foregroundStyle(.gray)
+//                            .padding(.top, 5)
+//                            .padding(.bottom, 10)
+//                            .padding(.leading, -30)
+//                            .frame(alignment: .leading)
+//                        oldDateTitle = tasks[0].creationDate.format("MMMM, YYYY")
+//                    }
                     /// tasks
-                    ForEach (tasks) { task in
-                        AllTaskRowView(task: task)
+                    ForEach (0..<(tasks.count), id: \.self) { i in
+                        let task = tasks[i]
+                        
+                        if (i>0) {
+                            if (tasks[i].creationDate.format("MMMM, YYYY") != tasks[i-1].creationDate.format("MMMM, YYYY")) {
+                                Text(task.creationDate.format("MMMM, YYYY"))
+                                    .font(.title2.bold())
+                                    .foregroundStyle(.gray)
+                                    .padding(.top, 5)
+                                    .padding(.bottom, 10)
+                                    .padding(.leading, -30)
+                                    .frame(alignment: .leading)
+                            }
+                        } else {
+                            Text(task.creationDate.format("MMMM, YYYY"))
+                                .font(.title2.bold())
+                                .foregroundStyle(.gray)
+                                .padding(.top, 5)
+                                .padding(.bottom, 10)
+                                .padding(.leading, -30)
+                                .frame(alignment: .leading)
+                        }
+                        
+                        TaskRowView(task: task)
                             .padding(5)
                             .padding(.horizontal, 10)
+
+                        
                     }
+//                    ForEach (tasks) { task in
+//                        if (task.creationDate.format("MMMM, YYYY") != oldDateTitle) {
+//                            Text(task.creationDate.format("MMMM, YYYY"))
+//                                .font(.title2.bold())
+//                                .foregroundStyle(.gray)
+//                                .padding(.top, 5)
+//                                .padding(.bottom, 10)
+//                                .padding(.leading, -30)
+//                                .frame(alignment: .leading)
+//                        }
+//                        TaskRowView(task: task)
+//                            .padding(5)
+//                            .padding(.horizontal, 10)
+//                            .onAppear() {
+//                                withAnimation(.snappy) {
+//                                    oldDateTitle = task.creationDate.format("MMMM, YYYY")
+//                                }
+//                            }
+//                    }
                     
                 }
                 //.hSpacing(.center)
@@ -55,7 +122,7 @@ struct AllTasksView: View {
                 .padding(.top, 10)
                 
             }
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.automatic)
         }
         .padding(15)
         .overlay {

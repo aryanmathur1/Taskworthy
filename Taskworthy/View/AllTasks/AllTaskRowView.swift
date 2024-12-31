@@ -89,7 +89,3 @@ struct AllTaskRowView: View {
         return task.creationDate.isSameHour ? .blue : (task.creationDate.isPast ? .red : .black)
     }
 }
-
-#Preview {
-    ContentView()
-}

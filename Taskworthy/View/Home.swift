@@ -9,14 +9,14 @@ import SwiftUI
 import SwiftData
 
 struct Home: View {
+        
+    @Environment(\.openWindow) private var openWindow
     
     @State private var currentDate: Date = .init()
     @State private var weekSlider: [[Date.WeekDay]] = []
     @State private var currentWeekIndex: Int = 0
     @State private var createWeek: Bool = false
-    
-    @FocusState private var isFocused: Bool
-    
+        
     @State private var createNewTask: Bool = false
     @State private var showAllTasks: Bool = false
     
@@ -130,7 +130,7 @@ struct Home: View {
                         .frame(width: 55, height:  55)
                         .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
                         .blur(radius: 10)
-                    Image(systemName: "pencil")
+                    Image(systemName: "plus.app")
                     //.resizable()
                         .font(.system(size: 25))
                         .foregroundStyle(.black)
@@ -167,6 +167,34 @@ struct Home: View {
             .padding(15)
             
         })
+        .overlay(alignment: .bottomTrailing, content: {
+            Button(action: {
+                openWindow(id: "Blueprint")
+            }, label: {
+                ZStack {
+                    Circle()
+                        .font(.system(size: 25))
+                        .foregroundStyle(.clear)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 55, height:  55)
+                        .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+                        .blur(radius: 10)
+                        .rotationEffect(.degrees(180))
+                    Image(systemName: "pencil.tip")
+                    //.resizable()
+                        .font(.system(size: 25))
+                        .foregroundStyle(.black)
+                        .aspectRatio(contentMode: .fill)
+                        .frame(width: 55, height:  55)
+                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                        .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+                }
+            })
+            .buttonStyle(PlainButtonStyle())
+            .padding(15)
+            .padding(.trailing, 85)
+            
+        })
         .onAppear(perform: {
             if weekSlider.isEmpty {
                 let currentWeek = Date().fetchWeek()
@@ -185,7 +213,7 @@ struct Home: View {
         .sheet(isPresented: $createNewTask, content: {
             NewTaskView()
                 .presentationDetents([.height(300)])
-                .frame(maxWidth: 330)
+                //.frame(maxWidth: 330)
                 //.interactiveDismissDisabled()
                 .presentationCornerRadius(30)
                 .presentationBackground(.mybackground)
@@ -196,7 +224,7 @@ struct Home: View {
             //.interactiveDismissDisabled()
             .presentationCornerRadius(30)
             .presentationBackground(.mybackground)
-            .scrollIndicators(.hidden)
+            .scrollIndicators(.automatic)
         })
         .toolbar {
             Text(Date.now.formatted(date: .numeric, time: .complete))
@@ -550,8 +578,4 @@ struct Home: View {
                 
     }
     
-}
-
-#Preview {
-    ContentView()
 }
