@@ -13,9 +13,23 @@ struct ColorPickerView: View {
     
     @Binding var selectedColor: Color
     
+    @Environment(\.openWindow) private var openWindow
+    
     var body: some View {
         
-            HStack (spacing: 15) {
+        HStack (spacing: 15) {
+            
+            Button (action: {
+                openWindow(id: "Blueprint")
+            }, label: {
+                Image(systemName: "plus.square.dashed")
+                    .foregroundColor(.gray)
+                    .font(.system(size: 20))
+                    .clipShape(Circle())
+            })
+            .buttonStyle(PlainButtonStyle())
+            .keyboardShortcut("b")
+            
             ForEach(colors, id: \.self) { color in
                 if color != .white {
                     Image(systemName: selectedColor == color ? Constants.Icons.recordCircleFill : Constants.Icons.circleFill)

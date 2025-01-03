@@ -142,6 +142,7 @@ struct Home: View {
             })
             .buttonStyle(PlainButtonStyle())
             .padding(15)
+            .keyboardShortcut("=")
             
         })
         .overlay(alignment: .bottomLeading, content: {
@@ -193,6 +194,7 @@ struct Home: View {
             .buttonStyle(PlainButtonStyle())
             .padding(15)
             .padding(.trailing, 85)
+            .keyboardShortcut("b")
             
         })
         .onAppear(perform: {

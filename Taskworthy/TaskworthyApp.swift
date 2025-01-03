@@ -10,7 +10,7 @@ import SwiftUI
 @main
 struct TaskworthyApp: App {
     
-    @State private var showBlueprintWindow = false // for blueprint
+//    @State private var newWindowShortcut: KeyboardShortcut? = command+shift+n
     
     var body: some Scene {
         
@@ -41,6 +41,7 @@ struct TaskworthyApp: App {
         WindowGroup("Blueprint") {
             WhiteboardView();
         }
+        .keyboardShortcut("b")
         
         /// settings
         Settings {
