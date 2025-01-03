@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import PoweredTouchBar
 
 struct Home: View {
         
@@ -41,200 +42,228 @@ struct Home: View {
     @State public var colorTag: String = "all"
     
     var body: some View {
-        VStack (alignment: .leading, spacing: 0, content: {
-            HeaderView()
-                .frame(maxHeight: 250)
-                .background(.white.shadow(.drop(color: .black.opacity(0.05),radius: 5)))
-            /*
-            VStack(alignment: .leading, spacing: 8, content: {
-                let colors: [String] = (1...6).compactMap { index -> String in
-                    if index == 1 {
-                        return "Red1"
-                    } else if index == 2 {
-                        return "Orange1"
-                    } else if index == 3 {
-                        return "Yellow1"
-                    } else if index == 4 {
-                        return "Green1"
-                    } else if index == 5 {
-                        return "Blue1"
-                    } else if index == 6 {
-                        return "Purple1"
-                    } else {
-                        return "all"
-                    }
-                }
-                
-                HStack(spacing: 5) {
-                    Button(action: {
-                        colorTag = "all"
-                        print(colorTag)
-                    }, label: {
-                        HStack {
-                            Image(systemName: "ellipsis")
-                            //.resizable()
-                                .font(.system(size: 12))
-                                .foregroundStyle(.gray)
-                                .aspectRatio(contentMode: .fill)
-                                .frame(width: 20, height:  20)
-                            //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
-                                
-                        }
-                        .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(topLeadingRadius: 100, bottomLeadingRadius: 100, bottomTrailingRadius: 100, topTrailingRadius: 100))
+        ZStack {
+            
+            Rectangle()
+                .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
+                .poweredTouchBar {
+                    PoweredTouchBarButton(identifier: "Addtask.text", title: "Add Task", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
+                        createNewTask = true
                     })
-                    .buttonStyle(PlainButtonStyle())
-                    ForEach(colors, id: \.self) { color in
-                        Circle()
-                            .fill(Color(color))
-                            .frame(width: 20, height: 20)
-                        //.hSpacing(.center)
-                            .contentShape(.rect)
-                            .onTapGesture {
-                                withAnimation(.snappy) {
-                                    colorTag = color
-                                    print(colorTag)
-                                }
-                            }
-                            .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .circle)
+                    PoweredTouchBarButton(identifier: "ShowAllTasks.text", title: "Show All Tasks", image: NSImage(systemSymbolName: "list.bullet", accessibilityDescription: nil)!, action: {
+                        showAllTasks = true
+                    })
+                    
+                }
+            
+            VStack (alignment: .leading, spacing: 0, content: {
+                HeaderView()
+                    .frame(maxHeight: 250)
+                    .background(.white.shadow(.drop(color: .black.opacity(0.05),radius: 5)))
+                
+                /*
+                 VStack(alignment: .leading, spacing: 8, content: {
+                 let colors: [String] = (1...6).compactMap { index -> String in
+                 if index == 1 {
+                 return "Red1"
+                 } else if index == 2 {
+                 return "Orange1"
+                 } else if index == 3 {
+                 return "Yellow1"
+                 } else if index == 4 {
+                 return "Green1"
+                 } else if index == 5 {
+                 return "Blue1"
+                 } else if index == 6 {
+                 return "Purple1"
+                 } else {
+                 return "all"
+                 }
+                 }
+                 
+                 HStack(spacing: 5) {
+                 Button(action: {
+                 colorTag = "all"
+                 print(colorTag)
+                 }, label: {
+                 HStack {
+                 Image(systemName: "ellipsis")
+                 //.resizable()
+                 .font(.system(size: 12))
+                 .foregroundStyle(.gray)
+                 .aspectRatio(contentMode: .fill)
+                 .frame(width: 20, height:  20)
+                 //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                 
+                 }
+                 .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(topLeadingRadius: 100, bottomLeadingRadius: 100, bottomTrailingRadius: 100, topTrailingRadius: 100))
+                 })
+                 .buttonStyle(PlainButtonStyle())
+                 ForEach(colors, id: \.self) { color in
+                 Circle()
+                 .fill(Color(color))
+                 .frame(width: 20, height: 20)
+                 //.hSpacing(.center)
+                 .contentShape(.rect)
+                 .onTapGesture {
+                 withAnimation(.snappy) {
+                 colorTag = color
+                 print(colorTag)
+                 }
+                 }
+                 .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .circle)
+                 }
+                 }
+                 
+                 })
+                 .padding(.top, 10)
+                 .padding(.bottom, -5)
+                 .hSpacing(.center)
+                 */
+                
+                ScrollView(.vertical) {
+                    VStack {
+                        /// tasks
+                        TasksView(currentDate: $currentDate)
                     }
+                    .hSpacing(.center)
+                    .vSpacing(.center)
+                    .padding(.top, -5)
+                    
                 }
+                .scrollIndicators(.hidden)
+                
                 
             })
-            .padding(.top, 10)
-            .padding(.bottom, -5)
-            .hSpacing(.center)
-            */
-            ScrollView(.vertical) {
-                VStack {
-                    /// tasks
-                    TasksView(currentDate: $currentDate)
-                }
-                .hSpacing(.center)
-                .vSpacing(.center)
-                .padding(.top, -5)
+            .vSpacing(.top)
+            .overlay(alignment: .bottomTrailing, content: {
+                Button(action: {
+                    createNewTask.toggle()
+                }, label: {
+                    ZStack {
+                        Circle()
+                            .font(.system(size: 25))
+                            .foregroundStyle(.clear)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 55, height:  55)
+                            .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+                            .blur(radius: 10)
+                        Image(systemName: "plus.app")
+                        //.resizable()
+                            .font(.system(size: 25))
+                            .foregroundStyle(.black)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 55, height:  55)
+                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                            .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+                    }
+                })
+                .buttonStyle(PlainButtonStyle())
+                .padding(15)
+                .keyboardShortcut("=")
                 
-            }
-            .scrollIndicators(.hidden)
-            
-        })
-        .vSpacing(.top)
-        .overlay(alignment: .bottomTrailing, content: {
-            Button(action: {
-                createNewTask.toggle()
-            }, label: {
-                ZStack {
-                    Circle()
-                        .font(.system(size: 25))
-                        .foregroundStyle(.clear)
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 55, height:  55)
-                        .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
-                        .blur(radius: 10)
-                    Image(systemName: "plus.app")
-                    //.resizable()
-                        .font(.system(size: 25))
-                        .foregroundStyle(.black)
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 55, height:  55)
-                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
-                        .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
-                }
             })
-            .buttonStyle(PlainButtonStyle())
-            .padding(15)
-            .keyboardShortcut("=")
-            
-        })
-        .overlay(alignment: .bottomLeading, content: {
-            Button(action: {
-                showAllTasks.toggle()
-            }, label: {
-                HStack {
-                    Text("All Tasks")
-                        .padding(.leading, 10)
-                        .padding(.trailing, -10)
-                    Image(systemName: "ellipsis")
-                    //.resizable()
-                        .font(.system(size: 12))
-                        .foregroundStyle(.gray)
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 30, height:  30)
-                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+            .overlay(alignment: .bottomLeading, content: {
+                Button(action: {
+                    showAllTasks.toggle()
+                }, label: {
+                    HStack {
+                        Text("All Tasks")
+                            .padding(.leading, 10)
+                            .padding(.trailing, -10)
+                        Image(systemName: "ellipsis")
+                        //.resizable()
+                            .font(.system(size: 12))
+                            .foregroundStyle(.gray)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 30, height:  30)
+                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
                         
-                }
-                .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(cornerRadius: 100))
+                    }
+                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(cornerRadius: 100))
+                })
+                .buttonStyle(PlainButtonStyle())
+                .padding(15)
+                
             })
-            .buttonStyle(PlainButtonStyle())
-            .padding(15)
-            
-        })
-        .overlay(alignment: .bottomTrailing, content: {
-            Button(action: {
-                openWindow(id: "Blueprint")
-            }, label: {
-                ZStack {
-                    Circle()
-                        .font(.system(size: 25))
-                        .foregroundStyle(.clear)
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 55, height:  55)
-                        .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
-                        .blur(radius: 10)
-                        .rotationEffect(.degrees(180))
-                    Image(systemName: "pencil.tip")
-                    //.resizable()
-                        .font(.system(size: 25))
-                        .foregroundStyle(.black)
-                        .aspectRatio(contentMode: .fill)
-                        .frame(width: 55, height:  55)
-                    //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
-                        .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+            .overlay(alignment: .bottomTrailing, content: {
+                Button(action: {
+                    openWindow(id: "Blueprint")
+                }, label: {
+                    ZStack {
+                        Circle()
+                            .font(.system(size: 25))
+                            .foregroundStyle(.clear)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 55, height:  55)
+                            .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+                            .blur(radius: 10)
+                            .rotationEffect(.degrees(180))
+                        Image(systemName: "pencil.tip")
+                        //.resizable()
+                            .font(.system(size: 25))
+                            .foregroundStyle(.black)
+                            .aspectRatio(contentMode: .fill)
+                            .frame(width: 55, height:  55)
+                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                            .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+                    }
+                })
+                .buttonStyle(PlainButtonStyle())
+                .padding(15)
+                .padding(.trailing, 85)
+                .keyboardShortcut("b")
+                
+            })
+            .onAppear(perform: {
+                if weekSlider.isEmpty {
+                    let currentWeek = Date().fetchWeek()
+                    
+                    if let firstDate = currentWeek.first?.date {
+                        weekSlider.append(firstDate.createPreviousWeek())
+                    }
+                    weekSlider.append(currentWeek)
+                    
+                    if let lastDate = currentWeek.last?.date {
+                        weekSlider.append(lastDate.createNextWeek())
+                    }
+                    
                 }
             })
-            .buttonStyle(PlainButtonStyle())
-            .padding(15)
-            .padding(.trailing, 85)
-            .keyboardShortcut("b")
-            
-        })
-        .onAppear(perform: {
-            if weekSlider.isEmpty {
-                let currentWeek = Date().fetchWeek()
-                
-                if let firstDate = currentWeek.first?.date {
-                    weekSlider.append(firstDate.createPreviousWeek())
-                }
-                weekSlider.append(currentWeek)
-                
-                if let lastDate = currentWeek.last?.date {
-                    weekSlider.append(lastDate.createNextWeek())
-                }
-                
-            }
-        })
-        .sheet(isPresented: $createNewTask, content: {
-            NewTaskView()
-                .presentationDetents([.height(300)])
+            .sheet(isPresented: $createNewTask, content: {
+                NewTaskView()
+                    .presentationDetents([.height(300)])
                 //.frame(maxWidth: 330)
                 //.interactiveDismissDisabled()
-                .presentationCornerRadius(30)
-                .presentationBackground(.mybackground)
-        })
-        .sheet(isPresented: $showAllTasks, content: {
-            AllTasksView()
-            .frame(maxWidth: 400, maxHeight: 500)
-            //.interactiveDismissDisabled()
-            .presentationCornerRadius(30)
-            .presentationBackground(.mybackground)
-            .scrollIndicators(.automatic)
-        })
-        .toolbar {
-            Text(Date.now.formatted(date: .numeric, time: .complete))
-                .font(.callout)
-                .fontWeight(.regular)
-                .textScale(.secondary)
-                .foregroundStyle(.gray)
+                    .presentationCornerRadius(30)
+                    .presentationBackground(.mybackground)
+            })
+            .sheet(isPresented: $showAllTasks, content: {
+                AllTasksView()
+                    .frame(maxWidth: 400, maxHeight: 500)
+                //.interactiveDismissDisabled()
+                    .presentationCornerRadius(30)
+                    .presentationBackground(.mybackground)
+                    .scrollIndicators(.automatic)
+            })
+            .toolbar {
+                HStack {
+                    Text("Current:")
+                        .font(.callout)
+                        .fontWeight(.regular)
+                        .textScale(.secondary)
+                        .foregroundStyle(.gray)
+                    Text(Date.now.formatted(date: .numeric, time: .complete))
+                        .font(.callout)
+                        .fontWeight(.regular)
+                        .textScale(.secondary)
+                        .foregroundStyle(.gray)
+                }
+            }
+            //.frame(maxWidth: .infinity, maxHeight: .infinity)
+            
         }
+        
     }
     
     ///Header view

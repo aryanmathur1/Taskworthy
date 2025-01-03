@@ -17,20 +17,13 @@ struct TaskworthyApp: App {
         /// main
         WindowGroup ("Taskworthy") {
             ContentView()
-            #if os(macOS)
                 .frame(minWidth: 350, idealWidth: 350, minHeight: 500)
-            #endif
         }
-        #if os(macOS)
         .windowResizability(.contentSize)
-        #endif
         .modelContainer(for: Task.self)
-        #if os(macOS)
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 350, height: 500)
         .defaultPosition(.center)
-        #endif
-        #if os(macOS)
         
         /// for button
         WindowGroup(id: "Blueprint") {
@@ -49,7 +42,6 @@ struct TaskworthyApp: App {
                 .frame(width: 300, height: 500)
         }
         .defaultPosition(.center)
-        #endif
         
         /*WindowGroup("About Taskworthy", id: "about") {
             AboutView()
