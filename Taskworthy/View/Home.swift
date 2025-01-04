@@ -47,11 +47,20 @@ struct Home: View {
             Rectangle()
                 .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
                 .poweredTouchBar {
+                    let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+                    PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+                        withAnimation(.snappy) {
+                            currentDate = Date.now
+                        }
+                    })
                     PoweredTouchBarButton(identifier: "Addtask.text", title: "Add Task", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
                         createNewTask = true
                     })
                     PoweredTouchBarButton(identifier: "ShowAllTasks.text", title: "Show All Tasks", image: NSImage(systemSymbolName: "list.bullet", accessibilityDescription: nil)!, action: {
                         showAllTasks = true
+                    })
+                    PoweredTouchBarButton(identifier: "Blueprint.text", title: "Blueprint", image: NSImage(systemSymbolName: "pencil.tip", accessibilityDescription: nil)!, action: {
+                        openWindow(id: "Blueprint")
                     })
                     
                 }
@@ -239,6 +248,16 @@ struct Home: View {
                     .presentationBackground(.mybackground)
             })
             .sheet(isPresented: $showAllTasks, content: {
+                Rectangle()
+                    .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
+                    .poweredTouchBar {
+                        let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+                        PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+                            withAnimation(.snappy) {
+                                showAllTasks = false
+                            }
+                        })
+                    }
                 AllTasksView()
                     .frame(maxWidth: 400, maxHeight: 500)
                 //.interactiveDismissDisabled()

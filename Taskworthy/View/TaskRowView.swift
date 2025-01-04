@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import PoweredTouchBar
 
 struct TaskRowView: View {
     
@@ -134,170 +135,212 @@ struct TaskRowView: View {
         }
         /// TASK EDITING
         .sheet(isPresented: $editTask, content: {
-            
-            VStack (alignment: .leading, spacing: 15, content: {
-                HStack (alignment: .top, spacing: 10) {
-                    Text("Edit Task")
-                        .font(.title.bold())
-                        .foregroundStyle(.gray)
-                        .padding(.top, 5)
-                    Button(action: {
+            ZStack {
+                Rectangle()
+                    .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
+                    .poweredTouchBar {
+                        let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+                        PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+                            withAnimation(.snappy) {
+                                editTask = false
+                            }
+                        })
+                        PoweredTouchBarButton(identifier: "Save.text", title: "Save", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
+                            /// and save
+                            task.tint = newColor
+                            task.taskTitle = newTaskTitle
+                            task.creationDate = newCreationDate
+                            
+                            withAnimation(.snappy) {
+                                editTask = false
+                            }
+                        })
                         
-                        /// then exit
-                        withAnimation(.snappy) {
-                            editTask = false
-                        }
-                    }, label: {
-                        Image(systemName: "xmark")
-                            .font(.body)
-                            .foregroundStyle(.gray)
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    .hSpacing(.trailing)
-                }
+                    }
                 
-                VStack(alignment: .leading, spacing: 8, content: {
-                    Text("Task Title")
-                        .font(.caption)
-                        .foregroundStyle(.gray)
+                VStack (alignment: .leading, spacing: 15, content: {
+                    HStack (alignment: .top, spacing: 10) {
+                        Text("Edit Task")
+                            .font(.title.bold())
+                            .foregroundStyle(.gray)
+                            .padding(.top, 5)
+                        Button(action: {
+                            
+                            /// then exit
+                            withAnimation(.snappy) {
+                                editTask = false
+                            }
+                        }, label: {
+                            Image(systemName: "xmark")
+                                .font(.body)
+                                .foregroundStyle(.gray)
+                        })
+                        .buttonStyle(PlainButtonStyle())
+                        .hSpacing(.trailing)
+                    }
                     
-                    HStack {
-                        TextField("", text: $newTaskTitle)
-                            .padding(.vertical, 12)
-                            .padding(.horizontal, 15)
-                            .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
-                            .textFieldStyle(.plain)
+                    VStack(alignment: .leading, spacing: 8, content: {
+                        Text("Task Title")
+                            .font(.caption)
+                            .foregroundStyle(.gray)
+                        
+                        HStack {
+                            TextField("", text: $newTaskTitle)
+                                .padding(.vertical, 12)
+                                .padding(.horizontal, 15)
+                                .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
+                                .textFieldStyle(.plain)
+                                .poweredTouchBar {
+                                    let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+                                    PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+                                        withAnimation(.snappy) {
+                                            editTask = false
+                                        }
+                                    })
+                                    PoweredTouchBarButton(identifier: "Save.text", title: "Save", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
+                                        /// and save
+                                        task.tint = newColor
+                                        task.taskTitle = newTaskTitle
+                                        task.creationDate = newCreationDate
+                                        
+                                        withAnimation(.snappy) {
+                                            editTask = false
+                                        }
+                                    })
+                                    
+                                }
+                            
+                            Button(action: {
+                                NSApp.orderFrontCharacterPalette($text)
+                            }, label: {
+                                //                            Image(systemName: "face.smiling.inverse")
+                                //                            //.resizable()
+                                //                                .font(.system(size: 25))
+                                //                                .foregroundStyle(.gray)
+                                //                                .aspectRatio(contentMode: .fill)
+                                //                                .frame(width: 40, height:  40)
+                                Text("😀")
+                                    .font(.system(size: 25))
+                                    .foregroundStyle(.gray)
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 40, height:  40)
+                            })
+                            .buttonStyle(PlainButtonStyle())
+                        }
+                        
+                    })
+                    .padding(.top, 5)
+                    
+                    HStack(spacing: 12) {
+                        
+                        VStack(alignment: .leading, spacing: 8, content: {
+                            Text("Details")
+                                .font(.caption)
+                                .foregroundStyle(.gray)
+                            
+                            DatePicker("", selection: $newCreationDate)
+                                .datePickerStyle(.compact)
+                            //.scaleEffect(0.9, anchor: .leading)
+                            
+                        })
+                        
+                        VStack(alignment: .leading, spacing: 8, content: {
+                            
+                            Text("")
+                                .font(.caption)
+                                .foregroundStyle(.gray)
+                            
+                            let colors: [String] = (1...6).compactMap { index -> String in
+                                if index == 1 {
+                                    return "Red1"
+                                } else if index == 2 {
+                                    return "Orange1"
+                                } else if index == 3 {
+                                    return "Yellow1"
+                                } else if index == 4 {
+                                    return "Green1"
+                                } else if index == 5 {
+                                    return "Blue1"
+                                } else if index == 6 {
+                                    return "Purple1"
+                                } else {
+                                    /// default is old color in case of glitch
+                                    return newColor
+                                }
+                            }
+                            
+                            HStack(spacing: 0) {
+                                ForEach(colors, id: \.self) { color in
+                                    Rectangle()
+                                        .fill(Color(color))
+                                        .frame(width: 20, height: 20)
+                                        .background(content: {
+                                            Rectangle()
+                                                .stroke(lineWidth: 2)
+                                                .opacity((newColor == "" ? task.tint : newColor) == color ? 1 : 0)
+                                        })
+                                    //.hSpacing(.center)
+                                        .contentShape(.rect)
+                                        .onTapGesture {
+                                            withAnimation(.snappy) {
+                                                newColor = color
+                                            }
+                                        }
+                                }
+                            }
+                            
+                        })
+                        
+                    }
+                    .padding(.top, 5)
+                    
+                    Spacer(minLength: 0)
+                    
+                    HStack(alignment: .center) {
+                        Button(action: {
+                            /// and save
+                            task.tint = newColor
+                            task.taskTitle = newTaskTitle
+                            task.creationDate = newCreationDate
+                            
+                            withAnimation(.snappy) {
+                                editTask = false
+                            }
+                        }, label: {
+                            Text("Save")
+                                .font(.title3)
+                                .fontWeight(.semibold)
+                                .textScale(.secondary)
+                                .foregroundStyle(.black)
+                                .hSpacing(.center)
+                                .padding(.vertical, 12)
+                                .background(Color(newColor == "" ? task.tint : newColor), in: .rect(cornerRadius: 10))
+                        })
+                        .buttonStyle(PlainButtonStyle())
                         
                         Button(action: {
-                            NSApp.orderFrontCharacterPalette($text)
+                            
+                            /// then exit
+                            withAnimation(.snappy) {
+                                editTask = false
+                            }
+                            
                         }, label: {
-//                            Image(systemName: "face.smiling.inverse")
-//                            //.resizable()
-//                                .font(.system(size: 25))
-//                                .foregroundStyle(.gray)
-//                                .aspectRatio(contentMode: .fill)
-//                                .frame(width: 40, height:  40)
-                            Text("😀")
-                                .font(.system(size: 25))
-                                .foregroundStyle(.gray)
-                                .aspectRatio(contentMode: .fill)
-                                .frame(width: 40, height:  40)
+                            Text("Cancel")
+                                .font(.title3)
+                                .fontWeight(.semibold)
+                                .textScale(.secondary)
+                                .foregroundStyle(.black)
+                                .hSpacing(.center)
+                                .padding(.vertical, 12)
+                                .background(Color.gray.opacity(0.3), in: .rect(cornerRadius: 10))
                         })
                         .buttonStyle(PlainButtonStyle())
                     }
                     
                 })
-                .padding(.top, 5)
-                
-                HStack(spacing: 12) {
-                    
-                    VStack(alignment: .leading, spacing: 8, content: {
-                        Text("Details")
-                            .font(.caption)
-                            .foregroundStyle(.gray)
-                        
-                        DatePicker("", selection: $newCreationDate)
-                            .datePickerStyle(.compact)
-                            //.scaleEffect(0.9, anchor: .leading)
-                        
-                    })
-                    
-                    VStack(alignment: .leading, spacing: 8, content: {
-                        
-                        Text("")
-                            .font(.caption)
-                            .foregroundStyle(.gray)
-                        
-                        let colors: [String] = (1...6).compactMap { index -> String in
-                            if index == 1 {
-                                return "Red1"
-                            } else if index == 2 {
-                                return "Orange1"
-                            } else if index == 3 {
-                                return "Yellow1"
-                            } else if index == 4 {
-                                return "Green1"
-                            } else if index == 5 {
-                                return "Blue1"
-                            } else if index == 6 {
-                                return "Purple1"
-                            } else {
-                                /// default is old color in case of glitch
-                                return newColor
-                            }
-                        }
-                        
-                        HStack(spacing: 0) {
-                            ForEach(colors, id: \.self) { color in
-                                Rectangle()
-                                    .fill(Color(color))
-                                    .frame(width: 20, height: 20)
-                                    .background(content: {
-                                        Rectangle()
-                                            .stroke(lineWidth: 2)
-                                            .opacity((newColor == "" ? task.tint : newColor) == color ? 1 : 0)
-                                    })
-                                    //.hSpacing(.center)
-                                    .contentShape(.rect)
-                                    .onTapGesture {
-                                        withAnimation(.snappy) {
-                                            newColor = color
-                                        }
-                                    }
-                            }
-                        }
-
-                    })
-                    
-                }
-                .padding(.top, 5)
-                
-                Spacer(minLength: 0)
-                
-                HStack(alignment: .center) {
-                    Button(action: {
-                        /// and save
-                        task.tint = newColor
-                        task.taskTitle = newTaskTitle
-                        task.creationDate = newCreationDate
-                        
-                        withAnimation(.snappy) {
-                            editTask = false
-                        }
-                    }, label: {
-                        Text("Save")
-                            .font(.title3)
-                            .fontWeight(.semibold)
-                            .textScale(.secondary)
-                            .foregroundStyle(.black)
-                            .hSpacing(.center)
-                            .padding(.vertical, 12)
-                            .background(Color(newColor == "" ? task.tint : newColor), in: .rect(cornerRadius: 10))
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    
-                    Button(action: {
-                        
-                        /// then exit
-                        withAnimation(.snappy) {
-                            editTask = false
-                        }
-                        
-                    }, label: {
-                        Text("Cancel")
-                            .font(.title3)
-                            .fontWeight(.semibold)
-                            .textScale(.secondary)
-                            .foregroundStyle(.black)
-                            .hSpacing(.center)
-                            .padding(.vertical, 12)
-                            .background(Color.gray.opacity(0.3), in: .rect(cornerRadius: 10))
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                }
-                
-            })
-            .padding(15)
+                .padding(15)
+            }
         })
 
         .alert("Delete", isPresented: $confirmDelete) {
