@@ -248,22 +248,24 @@ struct Home: View {
                     .presentationBackground(.mybackground)
             })
             .sheet(isPresented: $showAllTasks, content: {
-                Rectangle()
-                    .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
-                    .poweredTouchBar {
-                        let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
-                        PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
-                            withAnimation(.snappy) {
-                                showAllTasks = false
-                            }
-                        })
-                    }
-                AllTasksView()
-                    .frame(maxWidth: 400, maxHeight: 500)
-                //.interactiveDismissDisabled()
-                    .presentationCornerRadius(30)
-                    .presentationBackground(.mybackground)
-                    .scrollIndicators(.automatic)
+                ZStack {
+                    Rectangle()
+                        .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
+                        .poweredTouchBar {
+                            let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+                            PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+                                withAnimation(.snappy) {
+                                    showAllTasks = false
+                                }
+                            })
+                        }
+                    AllTasksView()
+                        .frame(maxWidth: 400, maxHeight: 500)
+                    //.interactiveDismissDisabled()
+                        .presentationCornerRadius(30)
+                        .presentationBackground(.mybackground)
+                        .scrollIndicators(.automatic)
+                }
             })
             .toolbar {
                 HStack {

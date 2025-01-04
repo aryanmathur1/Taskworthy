@@ -35,14 +35,20 @@ struct WhiteboardView: View {
             Rectangle()
                 .frame(width: .greatestFiniteMagnitude, height: .greatestFiniteMagnitude)
                 .poweredTouchBar {
-                    let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
-                    PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
-                        
-                    })
-                    PoweredTouchBarButton(identifier: "Blueprint.text", title: "Blueprint", image: NSImage(systemSymbolName: "pencil.tip", accessibilityDescription: nil)!, action: {
-                        openWindow(id: "Blueprint")
-                    })
+//                    let imageTesting = NSImage(imageLiteralResourceName: "AppIcon")
+//                    PoweredTouchBarButton(identifier: "TestLogo.text", image: imageTesting, action: {
+//
+//                    })
+//                    PoweredTouchBarButton(identifier: "Blueprint.text", title: "Blueprint", image: NSImage(systemSymbolName: "pencil.tip", accessibilityDescription: nil)!, action: {
+//                        openWindow(id: "Blueprint")
+//                    })
+//                    PoweredTouchBarButton(identifier: "Red", title: "🟥", action: {
+//                        selectedColor = .red
+//                    })
                     
+                }
+                .touchBar {
+                    ColorPickerTouchBar(selectedColor: $selectedColor)
                 }
             
             VStack {
