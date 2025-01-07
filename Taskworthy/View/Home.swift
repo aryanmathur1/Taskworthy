@@ -64,6 +64,7 @@ struct Home: View {
                     })
                     
                 }
+                //.background(Color.mybackground)
             
             VStack (alignment: .leading, spacing: 0, content: {
                 HeaderView()
@@ -141,6 +142,8 @@ struct Home: View {
                     
                 }
                 .scrollIndicators(.hidden)
+                .background(Color.bottombg)
+                .preferredColorScheme(.light)
                 
                 
             })

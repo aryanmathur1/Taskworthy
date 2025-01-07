@@ -18,6 +18,7 @@ struct TaskworthyApp: App {
         WindowGroup ("Taskworthy") {
             ContentView()
                 .frame(minWidth: 350, idealWidth: 350, minHeight: 500)
+                .preferredColorScheme(.light)
         }
         .windowResizability(.contentSize)
         .modelContainer(for: Task.self)
