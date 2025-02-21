@@ -9,7 +9,7 @@ import SwiftUI
 import SwiftData
 
 @Model
-class Task: Identifiable {
+class MyTask: Identifiable {
     
     var id: UUID// = .init()
     var taskTitle: String

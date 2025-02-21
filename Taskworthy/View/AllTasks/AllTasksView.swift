@@ -24,15 +24,15 @@ struct AllTasksView: View {
     @State private var oldDateTitle: String = ""
     
     /// SwiftData Dynamic Query
-    @Query public var tasks: [Task]
+    @Query public var tasks: [MyTask]
     
     let sortDescriptor = [
-        SortDescriptor(\Task.creationDate, order: .reverse)
+        SortDescriptor(\MyTask.creationDate, order: .reverse)
     ]
     init() {
         /// sorting
         let sortDescriptor = [
-            SortDescriptor(\Task.creationDate, order: .reverse)
+            SortDescriptor(\MyTask.creationDate, order: .reverse)
         ]
         self._tasks = Query(sort: sortDescriptor, animation: .snappy)
     }

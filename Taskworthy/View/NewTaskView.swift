@@ -34,7 +34,7 @@ struct NewTaskView: View {
                     })
                     PoweredTouchBarButton(identifier: "CreateTask.text", title: "Create Task", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
                         if taskTitle != "" {
-                            let task = Task(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
+                            let task = MyTask(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
                             do {
                                 context.insert(task)
                                 try context.save()
@@ -84,7 +84,7 @@ struct NewTaskView: View {
                                 })
                                 PoweredTouchBarButton(identifier: "CreateTask.text", title: "Create Task", image: NSImage(systemSymbolName: "plus.app", accessibilityDescription: nil)!, action: {
                                     if taskTitle != "" {
-                                        let task = Task(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
+                                        let task = MyTask(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
                                         do {
                                             context.insert(task)
                                             try context.save()
@@ -181,7 +181,7 @@ struct NewTaskView: View {
                 
                 Button(action: {
                     /// saving task
-                    let task = Task(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
+                    let task = MyTask(taskTitle: taskTitle, creationDate: taskDate, tint: taskColor)
                     do {
                         context.insert(task)
                         try context.save()

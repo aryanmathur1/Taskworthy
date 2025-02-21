@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		D330FD2C2D5D3D33004D1B02 /* ChatGPTSwift in Frameworks */ = {isa = PBXBuildFile; productRef = D330FD2B2D5D3D33004D1B02 /* ChatGPTSwift */; };
 		D3938D0C2D27EAFE00E2BE4F /* PoweredTouchBar in Frameworks */ = {isa = PBXBuildFile; productRef = D3938D0B2D27EAFE00E2BE4F /* PoweredTouchBar */; };
 /* End PBXBuildFile section */
 
@@ -56,6 +57,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D330FD2C2D5D3D33004D1B02 /* ChatGPTSwift in Frameworks */,
 				D3938D0C2D27EAFE00E2BE4F /* PoweredTouchBar in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -126,6 +128,7 @@
 			name = Taskworthy;
 			packageProductDependencies = (
 				D3938D0B2D27EAFE00E2BE4F /* PoweredTouchBar */,
+				D330FD2B2D5D3D33004D1B02 /* ChatGPTSwift */,
 			);
 			productName = Taskworthy;
 			productReference = D36894AB2CD53BD200470B45 /* Taskworthy.app */;
@@ -211,6 +214,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				D3938D0D2D28903F00E2BE4F /* XCLocalSwiftPackageReference "../../PoweredTouchBar-main" */,
+				D330FD2A2D5D3D33004D1B02 /* XCRemoteSwiftPackageReference "ChatGPTSwift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = D36894AC2CD53BD200470B45 /* Products */;
@@ -590,7 +594,23 @@
 		};
 /* End XCLocalSwiftPackageReference section */
 
+/* Begin XCRemoteSwiftPackageReference section */
+		D330FD2A2D5D3D33004D1B02 /* XCRemoteSwiftPackageReference "ChatGPTSwift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/alfianlosari/ChatGPTSwift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.4.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
 /* Begin XCSwiftPackageProductDependency section */
+		D330FD2B2D5D3D33004D1B02 /* ChatGPTSwift */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D330FD2A2D5D3D33004D1B02 /* XCRemoteSwiftPackageReference "ChatGPTSwift" */;
+			productName = ChatGPTSwift;
+		};
 		D3938D0B2D27EAFE00E2BE4F /* PoweredTouchBar */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = PoweredTouchBar;

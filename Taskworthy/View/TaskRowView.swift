@@ -10,7 +10,7 @@ import PoweredTouchBar
 
 struct TaskRowView: View {
     
-    @Bindable var task: Task
+    @Bindable var task: MyTask
     ///model context
     @Environment(\.modelContext) private var context
     

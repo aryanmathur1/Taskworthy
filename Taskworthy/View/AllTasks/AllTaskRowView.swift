@@ -9,7 +9,7 @@ import SwiftUI
 
 struct AllTaskRowView: View {
     
-    @Bindable var task: Task
+    @Bindable var task: MyTask
     ///model context
     @Environment(\.modelContext) private var context
     

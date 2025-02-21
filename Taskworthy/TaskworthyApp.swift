@@ -21,7 +21,7 @@ struct TaskworthyApp: App {
                 .preferredColorScheme(.light)
         }
         .windowResizability(.contentSize)
-        .modelContainer(for: Task.self)
+        .modelContainer(for: MyTask.self)
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 350, height: 500)
         .defaultPosition(.center)
@@ -36,6 +36,10 @@ struct TaskworthyApp: App {
             WhiteboardView();
         }
         .keyboardShortcut("b")
+        
+        WindowGroup("AI") {
+            AIView();
+        }
         
         /// settings
         Settings {

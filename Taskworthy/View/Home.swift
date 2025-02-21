@@ -37,7 +37,7 @@ struct Home: View {
     @Environment(\.openSettings) private var openSettings
     #endif
     
-    @Query public var tasks: [Task]
+    @Query public var tasks: [MyTask]
     
     @State public var colorTag: String = "all"
     
