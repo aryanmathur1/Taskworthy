@@ -7,7 +7,6 @@
 
 import SwiftUI
 import PoweredTouchBar
-import ColorSwatches
 
 struct NewTaskView: View {
     ///View Properties
