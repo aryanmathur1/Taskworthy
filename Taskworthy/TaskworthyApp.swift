@@ -38,7 +38,7 @@ struct TaskworthyApp: App {
         .keyboardShortcut("b")
         
         WindowGroup("AI") {
-            AIView();
+            GeminiView();
         }
         
         /// settings
