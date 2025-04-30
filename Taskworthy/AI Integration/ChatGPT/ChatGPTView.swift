@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct AIView: View {
+struct ChatGPTView: View {
     
     @StateObject private var viewModel = AIContentViewModel()
 
@@ -91,8 +91,4 @@ struct AIView: View {
         }
     }
     
-}
-
-#Preview {
-    AIView()
 }

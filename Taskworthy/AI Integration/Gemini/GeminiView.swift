@@ -30,6 +30,7 @@ struct GeminiView: View {
                                     .cornerRadius(18)
                                     .frame(maxWidth: 400, alignment: message.isUser ? .trailing : .leading)
                                     .shadow(color: .black.opacity(0.1), radius: 2, x: 0, y: 1)
+                                    .textSelection(.enabled)
                                 
                                 if !message.isUser {
                                     Spacer()
@@ -64,8 +65,13 @@ struct GeminiView: View {
             
             HStack {
                 TextField("Message", text: $inputText)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(minHeight: 30)
+                    //.textFieldStyle(.roundedBorder)
+                    //.frame(minHeight: 10)
+                    .padding(.vertical, 12)
+                    .padding(.horizontal, 15)
+                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
+                    .textFieldStyle(.plain)
+                    .padding(.trailing, 5)
                 
                 Button {
                     sendMessage()
@@ -77,6 +83,7 @@ struct GeminiView: View {
                         .background(Color.accentColor)
                         .clipShape(Circle())
                 }
+                .buttonStyle(.plain)
                 .disabled(inputText.trimmingCharacters(in: .whitespaces).isEmpty || isLoading)
             }
             .padding()
@@ -153,7 +160,7 @@ struct GeminiView: View {
                 messages[index] = GeminiChatMessage(id: messageID, text: currentText, isUser: false)
             }
             
-            try? await Task.sleep(nanoseconds: 00_000_000) // 30ms between each character
+            //try? await Task.sleep(nanoseconds: 00_000_000) // 30ms between each character
         }
     }
     
@@ -163,7 +170,7 @@ struct GeminiChatMessage: Identifiable {
     var id = UUID()
     var text: String
     var isUser: Bool
-} 
+}
 
 // MARK: - Gemini API Models
 
@@ -182,3 +189,4 @@ struct Content: Codable {
 struct Part: Codable {
     let text: String
 }
+

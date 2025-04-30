@@ -248,7 +248,7 @@ struct Home: View {
                 //.frame(maxWidth: 330)
                 //.interactiveDismissDisabled()
                     .presentationCornerRadius(30)
-                    .presentationBackground(.mybackground)
+                    .preferredColorScheme(.light)
             })
             .sheet(isPresented: $showAllTasks, content: {
                 ZStack {
@@ -268,7 +268,9 @@ struct Home: View {
                         .presentationCornerRadius(30)
                         .presentationBackground(.mybackground)
                         .scrollIndicators(.automatic)
+                        .preferredColorScheme(.light)
                 }
+                .preferredColorScheme(.light)
             })
             .toolbar {
                 HStack {

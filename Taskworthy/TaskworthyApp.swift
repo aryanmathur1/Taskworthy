@@ -38,8 +38,10 @@ struct TaskworthyApp: App {
         .keyboardShortcut("b")
         
         WindowGroup("AI") {
-            GeminiView();
+            OverallAIView()
+                .preferredColorScheme(.light)
         }
+        .keyboardShortcut("a")
         
         /// settings
         Settings {

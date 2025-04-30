@@ -204,6 +204,7 @@ struct NewTaskView: View {
             })
             .padding(15)
         }
+        .preferredColorScheme(.light)
     }
 }
 

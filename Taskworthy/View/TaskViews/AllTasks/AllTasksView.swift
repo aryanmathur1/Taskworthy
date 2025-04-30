@@ -133,5 +133,6 @@ struct AllTasksView: View {
                     .frame(width: 150)
             }
         }
+        .preferredColorScheme(.light)
     }
 }
