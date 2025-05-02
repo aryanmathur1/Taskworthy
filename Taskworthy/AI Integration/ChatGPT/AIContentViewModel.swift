@@ -11,10 +11,12 @@ import ChatGPTSwift
 @MainActor
 class AIContentViewModel: ObservableObject {
     
-    let api = ChatGPTAPI(apiKey: API.key)
+    let api = ChatGPTAPI(apiKey: APIKeys.ChatGPTAPIKey)
     
     @Published var message = ""
-    @Published var chatMessages = [ChatMessage]()
+    @Published var chatMessages: [ChatMessage] = [
+        ChatMessage(owner: .assistant, "Hello, I am ChatGPT. How can I help ?")
+    ]
     @Published var isWaitingForResponse = false
     
     func sendMessage() async throws {

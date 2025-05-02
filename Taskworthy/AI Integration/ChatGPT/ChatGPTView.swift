@@ -12,7 +12,7 @@ struct ChatGPTView: View {
     @StateObject private var viewModel = AIContentViewModel()
 
     var body: some View {
-        VStack {
+        VStack(spacing: 0) {
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack (spacing: 16) {
@@ -24,7 +24,9 @@ struct ChatGPTView: View {
                             .frame(height: 1)
                             .id("bottom")
                     }
+                    .padding(.vertical)
                 }
+                .background(Color(NSColor.controlBackgroundColor))
                 .onReceive(viewModel.$chatMessages.throttle(for: 0.5, scheduler: RunLoop.main, latest: true)) { chatMessages in
                     guard !chatMessages.isEmpty else { return }
                     withAnimation{
@@ -32,20 +34,33 @@ struct ChatGPTView: View {
                     }
                 }
             }
+            .background(Color.white)
+            
+            Divider()
             
             HStack {
-                TextField("Message...", text: $viewModel.message, axis: .vertical)
-                    .textFieldStyle(.roundedBorder)
-                if viewModel.isWaitingForResponse {
-                    ProgressView()
-                        .padding()
-                } else {
-                    Button("Send") {
-                        sendMessage()
-                    }
+                TextField("Type a message...", text: $viewModel.message)
+                    .padding(.vertical, 12)
+                    .padding(.horizontal, 15)
+                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 2)), in: .rect(cornerRadius: 10))
+                    .textFieldStyle(.plain)
+                    .padding(.trailing, 5)
+                
+                Button {
+                    sendMessage()
+                } label: {
+                    Image(systemName: "paperplane.fill")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundColor(.white)
+                        .padding(8)
+                        .background(Color.teal)
+                        .clipShape(Circle())
                 }
+                .buttonStyle(.plain)
+                .disabled(viewModel.message.trimmingCharacters(in: .whitespaces).isEmpty)
             }
             .padding()
+            .background(Color(NSColor.windowBackgroundColor))
         }
     }
     
@@ -62,14 +77,14 @@ struct ChatGPTView: View {
                     Text(message.text)
                         .foregroundStyle(message.owner == .user ? .white : .black)
                         .padding(12)
-                        .background(message.owner == .user ? .yellow : .gray.opacity(0.1))
+                        .background(message.owner == .user ? .teal : .gray.opacity(0.2))
                         .cornerRadius(16)
-                        .overlay(alignment: message.owner == .user ? .topTrailing : .topLeading) {
-                            Text(message.owner.rawValue.capitalized)
-                                .foregroundStyle(.gray)
-                                .font(.caption)
-                                .offset(y: -16)
-                        }
+//                        .overlay(alignment: message.owner == .user ? .topTrailing : .topLeading) {
+//                            Text(message.owner.rawValue.capitalized)
+//                                .foregroundStyle(.gray)
+//                                .font(.caption)
+//                                .offset(y: -16)
+//                        }
                 }
             }
             
@@ -92,3 +107,4 @@ struct ChatGPTView: View {
     }
     
 }
+

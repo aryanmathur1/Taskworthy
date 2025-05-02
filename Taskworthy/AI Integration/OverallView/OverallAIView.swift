@@ -23,6 +23,18 @@ struct OverallAIView: View {
                 Text("Gemini")
             })
             
+            Tab(content: {
+                DeepSeekView()
+            }, label: {
+                Text("DeepSeek")
+            })
+            
+            Tab(content: {
+                GroqView()
+            }, label: {
+                Text("Groq")
+            })
+            
         }
     }
 }

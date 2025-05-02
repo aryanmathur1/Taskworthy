@@ -8,7 +8,9 @@
 import SwiftUI
 
 struct GeminiView: View {
-    @State private var messages: [GeminiChatMessage] = []
+    @State private var messages: [GeminiChatMessage] = [
+        GeminiChatMessage(text: "Hello! I'm Gemini AI. How can I help?", isUser: false)
+    ]
     @State private var inputText: String = ""
     @State private var isLoading: Bool = false
     
@@ -25,7 +27,7 @@ struct GeminiView: View {
                                 
                                 Text(message.text)
                                     .padding(12)
-                                    .background(message.isUser ? Color.accentColor.opacity(0.8) : Color.gray.opacity(0.2))
+                                    .background(message.isUser ? Color.pink.opacity(0.8) : Color.gray.opacity(0.2))
                                     .foregroundColor(message.isUser ? Color.white : Color.primary)
                                     .cornerRadius(18)
                                     .frame(maxWidth: 400, alignment: message.isUser ? .trailing : .leading)
@@ -64,7 +66,7 @@ struct GeminiView: View {
             Divider()
             
             HStack {
-                TextField("Message", text: $inputText)
+                TextField("Type a message...", text: $inputText)
                     //.textFieldStyle(.roundedBorder)
                     //.frame(minHeight: 10)
                     .padding(.vertical, 12)
@@ -80,7 +82,7 @@ struct GeminiView: View {
                         .font(.system(size: 16, weight: .bold))
                         .foregroundColor(.white)
                         .padding(8)
-                        .background(Color.accentColor)
+                        .background(Color.pink)
                         .clipShape(Circle())
                 }
                 .buttonStyle(.plain)
@@ -115,7 +117,7 @@ struct GeminiView: View {
     }
 
     func fetchGeminiReply(for prompt: String) async -> String? {
-        let APIKeyGemini = GeminiAPI.GeminiAPIKey
+        let APIKeyGemini = APIKeys.GeminiAPIKey
         guard let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + APIKeyGemini) else {
             return nil
         }
