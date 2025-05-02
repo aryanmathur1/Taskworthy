@@ -62,6 +62,7 @@ struct ChatGPTView: View {
             .padding()
             .background(Color(NSColor.windowBackgroundColor))
         }
+        .frame(minWidth: 500, minHeight: 700)
     }
     
     func messageView(_ message: ChatMessage) -> some View {
