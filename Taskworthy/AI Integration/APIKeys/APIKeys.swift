@@ -7,12 +7,13 @@
 
 struct APIKeys {
     
-    static let ChatGPTAPIKey: String = "Enter your key"
+    static let ChatGPTAPIKey: String = "not used due to money"
     
-    static let GeminiAPIKey = "Enter your key"
+    static let GeminiAPIKey = "dont need it"
     
-    static let DeepSeekAPIKey = "Enter your key"
+    static let DeepSeekAPIKey = "not used due to security"
     
-    static let GroqAPIKey = "Enter your key"
+    static let GroqAPIKey = "dont need it either"
     
 }
+

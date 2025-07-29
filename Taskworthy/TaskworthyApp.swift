@@ -37,6 +37,14 @@ struct TaskworthyApp: App {
         }
         .keyboardShortcut("b")
         
+        /// for button
+        WindowGroup(id: "AI") {
+            OverallAIView()
+                .preferredColorScheme(.light)
+        }
+        .keyboardShortcut("a")
+        
+        /// for file menu
         WindowGroup("AI") {
             OverallAIView()
                 .preferredColorScheme(.light)

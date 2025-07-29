@@ -10,14 +10,14 @@ import SwiftData
 import PoweredTouchBar
 
 struct Home: View {
-        
+    
     @Environment(\.openWindow) private var openWindow
     
     @State private var currentDate: Date = .init()
     @State private var weekSlider: [[Date.WeekDay]] = []
     @State private var currentWeekIndex: Int = 0
     @State private var createWeek: Bool = false
-        
+    
     @State private var createNewTask: Bool = false
     @State private var showAllTasks: Bool = false
     
@@ -33,9 +33,9 @@ struct Home: View {
     let dateFormatter = DateFormatter()
     @StateObject private var viewModel = ViewModel()
     
-    #if os(macOS)
+#if os(macOS)
     @Environment(\.openSettings) private var openSettings
-    #endif
+#endif
     
     @Query public var tasks: [MyTask]
     
@@ -64,7 +64,7 @@ struct Home: View {
                     })
                     
                 }
-                //.background(Color.mybackground)
+            //.background(Color.mybackground)
             
             VStack (alignment: .leading, spacing: 0, content: {
                 HeaderView()
@@ -135,6 +135,7 @@ struct Home: View {
                     VStack {
                         /// tasks
                         TasksView(currentDate: $currentDate)
+                        
                     }
                     .hSpacing(.center)
                     .vSpacing(.center)
@@ -175,56 +176,164 @@ struct Home: View {
                 .keyboardShortcut("=")
                 
             })
+//            .overlay(alignment: .bottomLeading, content: {
+//                Button(action: {
+//                    showAllTasks.toggle()
+//                }, label: {
+//                    HStack {
+//                        Text("All Tasks")
+//                            .padding(.leading, 10)
+//                            .padding(.trailing, -10)
+//                        Image(systemName: "ellipsis")
+//                        //.resizable()
+//                            .font(.system(size: 12))
+//                            .foregroundStyle(.gray)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 30, height:  30)
+//                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+//                        
+//                    }
+//                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(cornerRadius: 100))
+//                })
+//                .buttonStyle(PlainButtonStyle())
+//                .padding(15)
+//                
+//            })
+//            .overlay(alignment: .bottomTrailing, content: {
+//                Button(action: {
+//                    openWindow(id: "Blueprint")
+//                }, label: {
+//                    ZStack {
+//                        Circle()
+//                            .font(.system(size: 25))
+//                            .foregroundStyle(.clear)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 55, height:  55)
+//                            .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+//                            .blur(radius: 10)
+//                            .rotationEffect(.degrees(180))
+//                        Image(systemName: "pencil.tip")
+//                        //.resizable()
+//                            .font(.system(size: 25))
+//                            .foregroundStyle(.black)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 55, height:  55)
+//                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+//                            .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+//                    }
+//                })
+//                .buttonStyle(PlainButtonStyle())
+//                .padding(15)
+//                .padding(.trailing, 85)
+//                .keyboardShortcut("b")
+//                
+//            })
+//            .overlay(alignment: .bottomTrailing, content: {
+//                Button(action: {
+//                    openWindow(id: "AI")
+//                }, label: {
+//                    ZStack {
+//                        Circle()
+//                            .font(.system(size: 25))
+//                            .foregroundStyle(.clear)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 55, height:  55)
+//                            .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
+//                            .blur(radius: 10)
+//                            .rotationEffect(.degrees(180))
+//                        Image(systemName: "star.tip")
+//                        //.resizable()
+//                            .font(.system(size: 25))
+//                            .foregroundStyle(.black)
+//                            .aspectRatio(contentMode: .fill)
+//                            .frame(width: 55, height:  55)
+//                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+//                            .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
+//                    }
+//                })
+//                .buttonStyle(PlainButtonStyle())
+//                .padding(15)
+//                .padding(.trailing, 85+85)
+//                .keyboardShortcut("g")
+//                
+//            })
             .overlay(alignment: .bottomLeading, content: {
-                Button(action: {
-                    showAllTasks.toggle()
-                }, label: {
-                    HStack {
-                        Text("All Tasks")
-                            .padding(.leading, 10)
-                            .padding(.trailing, -10)
-                        Image(systemName: "ellipsis")
-                        //.resizable()
-                            .font(.system(size: 12))
-                            .foregroundStyle(.gray)
-                            .aspectRatio(contentMode: .fill)
-                            .frame(width: 30, height:  30)
-                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
+                
+                ZStack {
+                    HStack(spacing: 10) {
+                        // Button 1
+                        Button(action: {
+                            showAllTasks.toggle()
+                        }) {
+                            ZStack {
+                                Circle()
+                                    .foregroundStyle(Color.white.opacity(0.5))
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 35, height:  35)
+                                
+                                Image(systemName: "doc.on.doc")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundColor(.black)
+                                    .frame(width: 35, height: 35)
+                                    .background(Color.clear)
+                                    .clipShape(Circle())
+                            }
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        
+                        // Button 2
+                        Button(action: {
+                            openWindow(id: "Blueprint")
+                        }) {
+                            ZStack {
+                                Circle()
+                                    .foregroundStyle(Color.white.opacity(0.5))
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 35, height:  35)
+                                
+                                Image(systemName: "hand.draw")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundColor(.black)
+                                    .frame(width: 35, height: 35)
+                                    .background(Color.clear)
+                                    .clipShape(Circle())
+                            }
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .keyboardShortcut("b")
+                        
+                        // Button 3
+                        Button(action: {
+                            openWindow(id: "AI")
+                        }) {
+                            ZStack {
+                                Circle()
+                                    .foregroundStyle(Color.white.opacity(0.5))
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 35, height:  35)
+                                
+                                Image(systemName: "star")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundColor(.black)
+                                    .frame(width: 35, height: 35)
+                                    .background(Color.clear)
+                                    .clipShape(Circle())
+                            }
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .keyboardShortcut("i")
                         
                     }
-                    .background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 0, y: 0)), in: .rect(cornerRadius: 100))
-                })
-                .buttonStyle(PlainButtonStyle())
-                .padding(15)
-                
-            })
-            .overlay(alignment: .bottomTrailing, content: {
-                Button(action: {
-                    openWindow(id: "Blueprint")
-                }, label: {
-                    ZStack {
-                        Circle()
-                            .font(.system(size: 25))
-                            .foregroundStyle(.clear)
-                            .aspectRatio(contentMode: .fill)
-                            .frame(width: 55, height:  55)
-                            .background(LinearGradient(gradient: Gradient(colors: [.red.opacity(createButtonOpacity), .orange.opacity(createButtonOpacity), .yellow.opacity(createButtonOpacity), .green.opacity(createButtonOpacity), .blue.opacity(createButtonOpacity), .purple.opacity(createButtonOpacity)]), startPoint: .bottomLeading, endPoint: .topTrailing), in: .circle)
-                            .blur(radius: 10)
-                            .rotationEffect(.degrees(180))
-                        Image(systemName: "pencil.tip")
-                        //.resizable()
-                            .font(.system(size: 25))
-                            .foregroundStyle(.black)
-                            .aspectRatio(contentMode: .fill)
-                            .frame(width: 55, height:  55)
-                        //.background(.white.shadow(.drop(color: .black.opacity(0.25), radius: 5, x: 5, y: 5)), in: .circle)
-                            .background(.white.shadow(.drop(color: .black.opacity(0.1), radius: 3, x: 0, y: 0)), in: .circle)
-                    }
-                })
-                .buttonStyle(PlainButtonStyle())
-                .padding(15)
-                .padding(.trailing, 85)
-                .keyboardShortcut("b")
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 8)
+                    .background(.ultraThinMaterial.opacity(0.4))
+                    .clipShape(Capsule())
+                    .shadow(radius: 4)
+                    .padding(.bottom, 30)
+                    
+                }
+                .padding(.leading, 15)
+                .padding(.bottom, -15)
                 
             })
             .onAppear(perform: {
@@ -410,41 +519,41 @@ struct Home: View {
                 }
                 
                 /*VStack {
-                    Button("", systemImage: "arrowtriangle.up.fill", action: {
-                        currentWeekIndex = 0
-                        if let firstDate = weekSlider[currentWeekIndex].first?.date {
-                            weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
-                            weekSlider.removeLast();
-                            currentWeekIndex = 0
-                        }
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    .foregroundStyle(.gray)
-                    
-                    Button("", systemImage: "arrowtriangle.down.fill", action: {
-                        currentWeekIndex = 2
-                        if let lastDate = weekSlider[currentWeekIndex].last?.date {
-                            /// appending new week at last index and removing first array item
-                            weekSlider.append(lastDate.createNextWeek())
-                            weekSlider.removeFirst();
-                            //currentWeekIndex = weekSlider.count - 2
-                            currentWeekIndex = weekSlider.count - 2
-                            
-                        }
-                    })
-                    .buttonStyle(PlainButtonStyle())
-                    .foregroundStyle(.gray)
-                }
-                .vSpacing(.center)*/
+                 Button("", systemImage: "arrowtriangle.up.fill", action: {
+                 currentWeekIndex = 0
+                 if let firstDate = weekSlider[currentWeekIndex].first?.date {
+                 weekSlider.insert(firstDate.createPreviousWeek(), at: 0)
+                 weekSlider.removeLast();
+                 currentWeekIndex = 0
+                 }
+                 })
+                 .buttonStyle(PlainButtonStyle())
+                 .foregroundStyle(.gray)
+                 
+                 Button("", systemImage: "arrowtriangle.down.fill", action: {
+                 currentWeekIndex = 2
+                 if let lastDate = weekSlider[currentWeekIndex].last?.date {
+                 /// appending new week at last index and removing first array item
+                 weekSlider.append(lastDate.createNextWeek())
+                 weekSlider.removeFirst();
+                 //currentWeekIndex = weekSlider.count - 2
+                 currentWeekIndex = weekSlider.count - 2
+                 
+                 }
+                 })
+                 .buttonStyle(PlainButtonStyle())
+                 .foregroundStyle(.gray)
+                 }
+                 .vSpacing(.center)*/
             }
         }
         //.frame(minHeight: 200)
         .hSpacing(.leading)
         .overlay(alignment: .topTrailing, content: {
             Button(action: {
-                #if os(macOS)
+#if os(macOS)
                 openSettings()
-                #endif
+#endif
             }, label: {
                 Image(.arrowimg)
                     .resizable()
@@ -457,12 +566,12 @@ struct Home: View {
         .padding(15)
         //.padding(.trailing, 25)
         .background(.white)
-//        .onChange(of: currentWeekIndex, initial: false) { oldValue, newValue in
-//            /// creating when it reaches first/last page
-//            if newValue == 0 || newValue == (weekSlider.count - 1) {
-//                createWeek = true
-//            }
-//        }
+        //        .onChange(of: currentWeekIndex, initial: false) { oldValue, newValue in
+        //            /// creating when it reaches first/last page
+        //            if newValue == 0 || newValue == (weekSlider.count - 1) {
+        //                createWeek = true
+        //            }
+        //        }
     }
     
     func weekView1(_ week: [Date.WeekDay]) -> some View {
@@ -484,7 +593,7 @@ struct Home: View {
                             
                             if hasTasks(day.date) {
                                 Circle()
-                                    //.fill(.cyan)
+                                //.fill(.cyan)
                                     .stroke(.yellow, lineWidth: 3)
                                     .frame(width: 25, height: 25)
                                     .vSpacing(.bottom)
@@ -494,7 +603,7 @@ struct Home: View {
                             /// indicator to show which is todays date
                             if day.date.isToday {
                                 Circle()
-                                    //.fill(.cyan)
+                                //.fill(.cyan)
                                     .stroke(.cyan, lineWidth: 3)
                                     .frame(width: 25, height: 25)
                                     .vSpacing(.bottom)
@@ -504,7 +613,7 @@ struct Home: View {
                             
                         })
                         .background(.white.shadow(.drop(radius: 1)), in: .circle)
-
+                    
                 }
                 .hSpacing(.center)
                 .contentShape(.rect)
@@ -547,7 +656,7 @@ struct Home: View {
                             
                             if hasTasks(day.date) {
                                 Circle()
-                                    //.fill(.cyan)
+                                //.fill(.cyan)
                                     .stroke(.yellow, lineWidth: 3)
                                     .frame(width: 25, height: 25)
                                     .vSpacing(.bottom)
@@ -557,7 +666,7 @@ struct Home: View {
                             /// indicator to show which is todays date
                             if day.date.isToday {
                                 Circle()
-                                    //.fill(.cyan)
+                                //.fill(.cyan)
                                     .stroke(.cyan, lineWidth: 3)
                                     .frame(width: 25, height: 25)
                                     .vSpacing(.bottom)
@@ -566,7 +675,7 @@ struct Home: View {
                             
                         })
                         .background(.white.shadow(.drop(radius: 1)), in: .circle)
-
+                    
                 }
                 .hSpacing(.center)
                 .contentShape(.rect)
@@ -589,10 +698,10 @@ struct Home: View {
                     .onPreferenceChange(OffsetKey.self) { value in
                         // when the Offset reaches 15 and if the createWeek is toggled then generating next set of weeks
                         
-//                        if value.rounded() == 15 && createWeek {
-//                            print("generate")
-//                            createWeek = false
-//                        }
+                        //                        if value.rounded() == 15 && createWeek {
+                        //                            print("generate")
+                        //                            createWeek = false
+                        //                        }
                         
                     }
             }
@@ -632,7 +741,7 @@ struct Home: View {
             }
         }
         return false
-                
+        
     }
     
 }

@@ -41,6 +41,8 @@ struct TasksView: View {
 //                        }
 //                    }
             }
+            
+            Spacer(minLength: 55)
         }
         .padding([.vertical, .leading], 15)
         .padding(.top, 15)

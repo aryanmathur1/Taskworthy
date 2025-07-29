@@ -1,10 +1,3 @@
-//
-//  GroqView.swift
-//  Taskworthy
-//
-//  Created by Aryan Mathur on 5/2/25.
-//
-
 import SwiftUI
 
 struct GroqMessage: Identifiable {
@@ -20,7 +13,8 @@ struct GroqView: View {
     @State private var inputText: String = ""
     @State private var isLoading: Bool = false
     
-    let apiKey = APIKeys.GroqAPIKey
+    // URL of your Cloudflare Worker proxy
+    let cloudflareWorkerURL = "https://taskworthygroq.aryanrajmathur.workers.dev/groq"
 
     var body: some View {
         VStack(spacing: 0) {
@@ -106,7 +100,7 @@ struct GroqView: View {
         isLoading = true
         
         Task {
-            if let reply = await fetchGroqResponse(prompt: userMessage.text) {
+            if let reply = await fetchGroqResponse() {
                 let botMessage = GroqMessage(text: reply, isUser: false)
                 messages.append(botMessage)
             } else {
@@ -116,24 +110,29 @@ struct GroqView: View {
         }
     }
 
-    func fetchGroqResponse(prompt: String) async -> String? {
-        guard let url = URL(string: "https://api.groq.com/openai/v1/chat/completions") else { return nil }
+    func fetchGroqResponse() async -> String? {
+        guard let url = URL(string: cloudflareWorkerURL) else { return nil }
         
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        request.addValue("Bearer \(apiKey)", forHTTPHeaderField: "Authorization")
         request.addValue("application/json", forHTTPHeaderField: "Content-Type")
-        
-        let requestBody: [String: Any] = [
-            "model": "llama3-8b-8192", // Or change to mixtral-8x7b-32768
-            "messages": [
-                ["role": "user", "content": prompt]
+
+        // Prepare last 8 messages as Groq chat messages
+        let recentMessages = messages.suffix(8)
+        let groqMessages: [[String: String]] = recentMessages.map { message in
+            [
+                "role": message.isUser ? "user" : "assistant",
+                "content": message.text
             ]
+        }
+
+        let requestBody: [String: Any] = [
+            "model": "llama3-8b-8192", // or "mixtral-8x7b-32768"
+            "messages": groqMessages
         ]
-        
+
         do {
             request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
-            
             let (data, response) = try await URLSession.shared.data(for: request)
             
             if let httpResponse = response as? HTTPURLResponse {
@@ -144,7 +143,7 @@ struct GroqView: View {
                     return nil
                 }
             }
-
+            
             if let decoded = try? JSONDecoder().decode(GroqResponse.self, from: data),
                let reply = decoded.choices.first?.message.content.trimmingCharacters(in: .whitespacesAndNewlines) {
                 return reply

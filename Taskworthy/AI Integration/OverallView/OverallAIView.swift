@@ -11,11 +11,12 @@ struct OverallAIView: View {
     var body: some View {
         TabView {
             
-            Tab(content: {
-                ChatGPTView()
-            }, label: {
-                Text("ChatGPT")
-            })
+            // not used due to money
+//            Tab(content: {
+//                ChatGPTView()
+//            }, label: {
+//                Text("ChatGPT")
+//            })
             
             Tab(content: {
                 GeminiView()
@@ -23,11 +24,12 @@ struct OverallAIView: View {
                 Text("Gemini")
             })
             
-            Tab(content: {
-                DeepSeekView()
-            }, label: {
-                Text("DeepSeek")
-            })
+            // not used due to privacy and money
+//            Tab(content: {
+//                DeepSeekView()
+//            }, label: {
+//                Text("DeepSeek")
+//            })
             
             Tab(content: {
                 GroqView()

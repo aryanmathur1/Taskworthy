@@ -25,7 +25,7 @@ struct GeminiView: View {
                                     Spacer()
                                 }
                                 
-                                Text(message.text)
+                                parseMarkdown(message.text)
                                     .padding(12)
                                     .background(message.isUser ? Color.pink.opacity(0.8) : Color.gray.opacity(0.2))
                                     .foregroundColor(message.isUser ? Color.white : Color.primary)
@@ -116,30 +116,34 @@ struct GeminiView: View {
         }
     }
 
-    func fetchGeminiReply(for prompt: String) async -> String? {
-        let APIKeyGemini = APIKeys.GeminiAPIKey
-        guard let url = URL(string: "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + APIKeyGemini) else {
+    func fetchGeminiReply(for _: String) async -> String? {
+        guard let url = URL(string: "https://timemachine.aryanrajmathur.workers.dev/gemini") else {
             return nil
         }
+
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
-        
-        let body: [String: Any] = [
-            "contents": [
-                [
-                    "parts": [
-                        ["text": prompt]
-                    ]
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+
+        // ✅ Only send the last 8 messages for efficiency
+        let recentMessages = messages.suffix(8)
+
+        // ✅ Convert messages to Gemini-compatible format
+        let contents: [[String: Any]] = recentMessages.map { message in
+            return [
+                "role": message.isUser ? "user" : "model",
+                "parts": [
+                    ["text": message.text]
                 ]
             ]
-        ]
-        
+        }
+
+        let body: [String: Any] = ["contents": contents]
+
         do {
             request.httpBody = try JSONSerialization.data(withJSONObject: body, options: [])
-            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            
             let (data, _) = try await URLSession.shared.data(for: request)
-            
+
             if let decoded = try? JSONDecoder().decode(GeminiResponse.self, from: data),
                let reply = decoded.candidates?.first?.content.parts.first?.text {
                 return reply
@@ -147,8 +151,51 @@ struct GeminiView: View {
         } catch {
             print("Error:", error)
         }
-        
+
         return nil
+    }
+    
+    func parseMarkdown(_ input: String) -> Text {
+        var result = Text("")
+        var current = input
+        var isBold = false
+        var isItalic = false
+
+        while !current.isEmpty {
+            if let boldRange = current.range(of: "**") {
+                let prefix = String(current[..<boldRange.lowerBound])
+                result = result + applyMarkdownStyle(to: prefix, bold: isBold, italic: isItalic)
+                current = String(current[boldRange.upperBound...])
+                isBold.toggle()
+            } else if let italicRange = current.range(of: "*") {
+                let prefix = String(current[..<italicRange.lowerBound])
+                result = result + applyMarkdownStyle(to: prefix, bold: isBold, italic: isItalic)
+                current = String(current[italicRange.upperBound...])
+                isItalic.toggle()
+            } else {
+                result = result + applyMarkdownStyle(to: current, bold: isBold, italic: isItalic)
+                break
+            }
+        }
+
+        return result
+    }
+
+    private func applyMarkdownStyle(to text: String, bold: Bool, italic: Bool) -> Text {
+        let lines = text.components(separatedBy: "\n")
+        return lines.enumerated().reduce(Text("")) { acc, pair in
+            let (i, line) = pair
+            var styled = Text(line)
+            if bold && italic {
+                styled = styled.bold().italic()
+            } else if bold {
+                styled = styled.bold()
+            } else if italic {
+                styled = styled.italic()
+            }
+
+            return acc + styled + (i < lines.count - 1 ? Text("\n") : Text(""))
+        }
     }
 
     @MainActor
