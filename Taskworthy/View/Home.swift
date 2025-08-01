@@ -20,6 +20,7 @@ struct Home: View {
     
     @State private var createNewTask: Bool = false
     @State private var showAllTasks: Bool = false
+    @State private var showWeeklySummary: Bool = false
     
     /// animation namespace
     @Namespace private var animation
@@ -312,7 +313,7 @@ struct Home: View {
                                     .aspectRatio(contentMode: .fill)
                                     .frame(width: 35, height:  35)
                                 
-                                Image(systemName: "star")
+                                Image(systemName: "text.bubble")
                                     .font(.system(size: 15, weight: .medium))
                                     .foregroundColor(.black)
                                     .frame(width: 35, height: 35)
@@ -322,6 +323,26 @@ struct Home: View {
                         }
                         .buttonStyle(PlainButtonStyle())
                         .keyboardShortcut("i")
+                        
+                        // Button 3
+                        Button(action: {
+                            showWeeklySummary.toggle()
+                        }) {
+                            ZStack {
+                                Circle()
+                                    .foregroundStyle(Color.white.opacity(0.5))
+                                    .aspectRatio(contentMode: .fill)
+                                    .frame(width: 35, height:  35)
+                                
+                                Image(systemName: "deskclock")
+                                    .font(.system(size: 15, weight: .medium))
+                                    .foregroundColor(.black)
+                                    .frame(width: 35, height: 35)
+                                    .background(Color.clear)
+                                    .clipShape(Circle())
+                            }
+                        }
+                        .buttonStyle(PlainButtonStyle())
                         
                     }
                     .padding(.horizontal, 8)
@@ -380,6 +401,21 @@ struct Home: View {
                         .preferredColorScheme(.light)
                 }
                 .preferredColorScheme(.light)
+            })
+            .sheet(isPresented: $showWeeklySummary, content: {
+                
+                ZStack {
+                    WeeklySummary()
+                        .frame(maxWidth: 400, maxHeight: 500)
+                    //.interactiveDismissDisabled()
+                        .presentationCornerRadius(30)
+                        .presentationBackground(.mybackground)
+                        .scrollIndicators(.automatic)
+                        .preferredColorScheme(.light)
+                    
+                }
+                .preferredColorScheme(.light)
+                
             })
             .toolbar {
                 HStack {
