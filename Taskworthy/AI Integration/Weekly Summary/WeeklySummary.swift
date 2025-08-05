@@ -38,7 +38,7 @@ struct WeeklySummary: View {
                 ProgressView("Generating...")
                     .frame(maxWidth: .infinity, alignment: .center)
                     .padding(.vertical, 12)
-                    .controlSize(.small)
+                    .controlSize(.regular)
                     .progressViewStyle(.linear)
             } else {
                 if !weeklySummary.isEmpty {

@@ -55,11 +55,11 @@ struct WeeklySummaryHelper {
     
     - Overall productivity summary
     
-    - At least two specific tips for improvement
+    - At least three SPECIFIC tips for improvement. Dont generalize in this section.
     
     - Optionally: motivational ending
 
-    Only use these two sections. Be clear and concise. You can bold and indent certain text if you deem necessary. Also, in mini calendar, mark which day is today ex: Monday (today).
+    Only use these two sections. Be clear and concise. You can bold and indent certain text if you deem necessary. Also, in mini calendar, mark which day is today ex: Monday (today). This response is on a calendar tasks app called Taskworthy, so do not give tips like "Use a calendar" because they are. 
     """
         return prompt
     }
